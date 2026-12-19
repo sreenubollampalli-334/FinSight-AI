@@ -32,10 +32,31 @@ class Settings(BaseSettings):
     vector_store: str = "chroma"
     storage_provider: str = "local"
     sec_user_agent: str = ""
+    sec_timeout_seconds: float = Field(default=20, gt=0, le=60)
+    sec_max_response_bytes: int = Field(default=30_000_000, ge=1024, le=100_000_000)
+    sec_requests_per_second: float = Field(default=4, gt=0, le=5)
+    sec_retry_limit: int = Field(default=2, ge=0, le=3)
+    sec_cache_seconds: int = Field(default=3600, ge=0)
+    storage_root: Path = BACKEND_DIR.parent / "storage"
+    chunk_size: int = Field(default=700, ge=100, le=2000)
+    chunk_overlap: int = Field(default=100, ge=0, le=500)
+    ingestion_enabled: bool = False
     max_retries: int = Field(default=3, ge=0)
     max_model_calls: int = Field(default=10, ge=1)
     cors_origins: list[str] = ["http://localhost:5173"]
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+
+    @field_validator("storage_root")
+    @classmethod
+    def resolve_storage_root(cls, path: Path) -> Path:
+        return (BACKEND_DIR.parent / path).resolve()
+
+    @field_validator("chunk_overlap")
+    @classmethod
+    def validate_chunk_overlap(cls, value: int, info) -> int:
+        if value >= info.data.get("chunk_size", 700):
+            raise ValueError("Chunk overlap must be smaller than chunk size")
+        return value
 
     @field_validator("cors_origins")
     @classmethod

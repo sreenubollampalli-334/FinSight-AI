@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from app.api.routes.health import APP_VERSION, router
+from app.api.routes.documents import router as documents_router
 from app.config import get_settings
 from app.core.exceptions import (
     AppError, app_error_handler, database_error_handler, http_error_handler,
@@ -36,3 +37,4 @@ app.add_middleware(
 )
 app.add_middleware(RequestLoggingMiddleware)
 app.include_router(router)
+app.include_router(documents_router)

@@ -53,10 +53,11 @@ class Filing(Base):
     form_type: Mapped[FormType] = mapped_column(
         Enum(FormType, values_callable=lambda members: [member.value for member in members], validate_strings=True)
     )
-    fiscal_year: Mapped[int] = mapped_column(Integer)
+    fiscal_year: Mapped[int | None] = mapped_column(Integer)
     filing_date: Mapped[date] = mapped_column(Date)
     period_end: Mapped[date | None] = mapped_column(Date)
     source_url: Mapped[str] = mapped_column(Text)
+    primary_document: Mapped[str | None] = mapped_column(String(255))
     raw_file_path: Mapped[str | None] = mapped_column(Text)
     checksum: Mapped[str | None] = mapped_column(String(64))
     status: Mapped[FilingStatus] = mapped_column(

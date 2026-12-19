@@ -1,9 +1,6 @@
 from datetime import date, datetime
-from importlib import import_module
 
 import pytest
-from alembic.migration import MigrationContext
-from alembic.operations import Operations
 from sqlalchemy import create_engine, text
 from sqlalchemy.dialects import mysql
 from sqlalchemy.exc import IntegrityError
@@ -17,13 +14,11 @@ from app.models.enums import FormType, ResearchStatus
 
 @pytest.fixture
 def db():
-    # In-memory SQLite checks relational constraints without touching MySQL.
+    # Current ORM metadata is used only in the disposable test database.
     engine = create_engine("sqlite://")
-    migration = import_module("migrations.versions.0001_backend_foundation")
     with engine.begin() as connection:
         connection.execute(text("PRAGMA foreign_keys=ON"))
-        with Operations.context(MigrationContext.configure(connection)):
-            migration.upgrade()
+        Base.metadata.create_all(connection)
     with Session(engine) as session:
         yield session
     engine.dispose()
