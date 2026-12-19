@@ -37,14 +37,14 @@ def _node(name, operation, ctx):
             projected["retrieved_evidence"] = merge_evidence(state.get("retrieved_evidence", []), updates["retrieved_evidence"])
         ctx.event(name, "node_failed" if error else "node_completed", projected,
                   duration=int((monotonic() - started) * 1000), error=error or next(iter(updates.get("errors", [])), None))
-        updates.update(execution_events=ctx.events.copy(), model_call_count=ctx.model_calls, tool_call_count=ctx.tool_calls)
+        updates.update(execution_events=ctx.events.copy(), model_id=ctx.model_id, model_call_count=ctx.model_calls, tool_call_count=ctx.tool_calls)
         if "final_report" in updates:
             updates["final_report"] = updates["final_report"].model_copy(update={"execution_statistics": ctx.statistics(projected)})
         return updates
     return execute
 
 
-def build_graph(ctx: RunContext):
+def build_graph(ctx: RunContext, checkpointer=None, interrupt_before=None):
     builder = StateGraph(ResearchState)
     for name, function in (
         ("supervisor", supervisor), ("research", research_agent), ("retrieval", retrieval_agent),
@@ -58,19 +58,22 @@ def build_graph(ctx: RunContext):
     builder.add_conditional_edges("financial", after_financial, {"retrieval": "retrieval", "verification": "verification", "report": "report"})
     builder.add_conditional_edges("verification", after_verification, {"financial": "financial", "retrieval": "retrieval", "report": "report"})
     builder.add_edge("report", END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer, interrupt_before=interrupt_before)
 
 
-def run_research(research_id: str, request: ResearchRequest, ctx: RunContext) -> ResearchState:
+def run_research(research_id: str, request: ResearchRequest, ctx: RunContext, checkpointer=None, thread_id=None, clarification=None) -> ResearchState:
     state: ResearchState = {
-        "research_id": research_id, "question": request.question, "normalized_question": request.question,
+        "research_id": research_id, "question": request.question, "memory_clarification": clarification, "normalized_question": request.question,
         "user_filters": request.model_dump(mode="json", exclude={"question"}), "status": "running",
         "retry_count": 0, "model_call_count": 0, "tool_call_count": 0, "claims": [], "verified_claims": [],
         "rejected_claims": [], "citations": [], "execution_events": [],
     }
-    graph = build_graph(ctx)
+    graph = build_graph(ctx, checkpointer)
+    config = {"recursion_limit": 12 + ctx.settings.max_retries * 4}
+    if thread_id:
+        config["configurable"] = {"thread_id": thread_id}
     try:
-        for value in graph.stream(state, config={"recursion_limit": 12 + ctx.settings.max_retries * 4}, stream_mode="values"):
+        for value in graph.stream(state, config=config, stream_mode="values"):
             state = value
     except GraphRecursionError:
         state["errors"] = state.get("errors", []) + ["RESEARCH_RECURSION_LIMIT"]

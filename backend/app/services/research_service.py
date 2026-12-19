@@ -1,148 +1,266 @@
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
-from datetime import datetime, timezone
-from uuid import UUID, uuid4
+import logging
+from threading import BoundedSemaphore, Event, Lock
+from uuid import uuid4
 
 from sqlalchemy import func, select
-from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import Settings, get_settings
 from app.core.exceptions import AppError
 from app.database.base import utc_now
 from app.database.session import SessionLocal
-from app.models import Report, ResearchEvent, ResearchJob, User
-from app.models.enums import ResearchStatus, UserRole
+from app.memory.checkpoints import checkpoint_config, checkpoint_store
+from app.memory.conversation import resolve_followup
+from app.models import Conversation, Report, ResearchEvent, ResearchJob
+from app.models.enums import ResearchStatus
 from app.schemas.reports import ResearchReport
 from app.schemas.research import ExecutionEvent, ResearchEventsResponse, ResearchJobResponse, ResearchRequest
 from app.workflows.context import RunContext
-from app.workflows.graph import run_research
+from app.workflows.graph import build_graph, run_research
+
+ACTIVE = {ResearchStatus.QUEUED, ResearchStatus.RUNNING}
+START_EVENTS = {"supervisor": "planning_started", "research": "research_started_agent",
+                "retrieval": "retrieval_started", "financial": "financial_analysis_started",
+                "verification": "verification_started", "report": "report_generation_started"}
+END_EVENTS = {"supervisor": "planning_completed", "retrieval": "retrieval_completed",
+              "verification": "verification_completed", "report": "report_completed"}
 
 
-def _dev_email(identifier: str) -> str:
-    return f"research-dev-{identifier}@example.invalid"
+def append_event(db, job, event_type, agent=None, payload=None):
+    sequence = db.scalar(select(func.max(ResearchEvent.sequence)).where(ResearchEvent.research_id == job.id))
+    data = dict(payload or {})
+    data.setdefault("message", event_type.replace("_", " ").capitalize())
+    db.add(ResearchEvent(research_id=job.id, sequence=0 if sequence is None else sequence + 1,
+                         event_type=event_type, agent_name=agent, payload=data))
 
 
-def provision_dev_user(db, settings: Settings, identifier: str | None = None) -> str:
-    if settings.app_env.lower() != "development":
-        raise AppError(403, "RESEARCH_DISABLED", "Development user provisioning requires local development")
-    identifier = str(UUID(identifier)) if identifier else str(uuid4())
-    user = db.get(User, identifier)
-    if user is not None:
-        if user.email != _dev_email(identifier) or user.is_active or user.role != UserRole.USER:
-            raise AppError(409, "RESEARCH_USER_CONFLICT", "Existing user is not the dedicated inactive research user")
-        return identifier
-    db.add(User(id=identifier, email=_dev_email(identifier), full_name="Local research test user",
-        password_hash="!disabled-development-only", role=UserRole.USER, is_active=False))
-    db.commit()
-    return identifier
+def owned_job(db, identifier, owner, lock=False):
+    query = select(ResearchJob).where(ResearchJob.id == identifier, ResearchJob.user_id == owner)
+    if lock:
+        query = query.with_for_update()
+    job = db.scalar(query)
+    if job is None:
+        raise AppError(404, "RESEARCH_NOT_FOUND", "Research job was not found")
+    return job
 
 
-def _event_row(research_id: str, event: ExecutionEvent, extra=None):
-    payload = event.model_dump(mode="json", exclude={"sequence", "event_type", "agent_name", "timestamp"})
-    if extra:
-        payload.update(extra)
-    return ResearchEvent(research_id=research_id, sequence=event.sequence, event_type=event.event_type,
-                         agent_name=event.agent_name, payload=payload, created_at=event.timestamp.replace(tzinfo=None))
+def owned_conversation(db, identifier, owner, lock=False):
+    query = select(Conversation).where(Conversation.id == identifier, Conversation.user_id == owner)
+    if lock:
+        query = query.with_for_update()
+    item = db.scalar(query)
+    if item is None:
+        raise AppError(404, "CONVERSATION_NOT_FOUND", "Conversation was not found")
+    return item
 
 
 class ResearchService:
     def __init__(self, settings: Settings, session_factory=SessionLocal, context_factory=RunContext):
+        self.ready = True
         self.settings = settings
         self.session_factory = session_factory
         self.context_factory = context_factory
+        self.pool = ThreadPoolExecutor(max_workers=settings.max_concurrent_research_jobs, thread_name_prefix="research")
+        self.capacity = BoundedSemaphore(settings.max_pending_research_jobs + settings.max_concurrent_research_jobs)
+        self.cancel_signals = {}
+        self.lock = Lock()
 
-    def _owner(self, db) -> str:
-        if not self.settings.ai_enabled or self.settings.app_env.lower() != "development":
-            raise AppError(403, "RESEARCH_DISABLED", "Research is available only in explicitly enabled local development")
-        try:
-            identifier = str(UUID(self.settings.research_dev_user_id or ""))
-        except (ValueError, TypeError):
-            raise AppError(503, "RESEARCH_DEV_USER_REQUIRED", "Configure the dedicated inactive local research user") from None
-        user = db.get(User, identifier)
-        if not user or user.email != _dev_email(identifier) or user.is_active or user.role != UserRole.USER:
-            raise AppError(503, "RESEARCH_DEV_USER_INVALID", "Configured user must be the dedicated inactive research user")
-        return identifier
-
-    def _persist_event(self, research_id: str, event: ExecutionEvent):
-        try:
-            with self.session_factory() as db:
-                db.add(_event_row(research_id, event))
-                db.commit()
-        except SQLAlchemyError:
-            raise AppError(503, "RESEARCH_PERSISTENCE_FAILED", "Research event could not be persisted") from None
-
-    def execute(self, request: ResearchRequest) -> ResearchJobResponse:
+    def recover_interrupted(self):
         with self.session_factory() as db:
-            owner = self._owner(db)
-            job = ResearchJob(user_id=owner, question=request.question,
-                filters=request.model_dump(mode="json", exclude={"question"}), status=ResearchStatus.RUNNING,
-                started_at=utc_now())
-            db.add(job)
-            db.commit()
-            identifier = job.id
-        try:
-            ctx = self.context_factory(self.settings, self.session_factory,
-                event_sink=lambda event: self._persist_event(identifier, event))
-            ctx.event("workflow", "research_started")
-            result = run_research(identifier, request, ctx)
-            report = result["final_report"]
-            final_event = ExecutionEvent(sequence=len(ctx.events), event_type="research_finished", agent_name="workflow",
-                timestamp=datetime.now(timezone.utc), statistics=report.execution_statistics,
-                final_status=report.status, error_code=(result.get("errors") or [None])[0])
-            with self.session_factory() as db:
-                job = db.get(ResearchJob, identifier)
-                job.status = (ResearchStatus.COMPLETED if report.status == "completed" else ResearchStatus.FAILED
-                              if report.status == "failed" else ResearchStatus.PARTIAL)
+            for job in db.scalars(select(ResearchJob).where(ResearchJob.status.in_(ACTIVE)).with_for_update()):
+                job.status = ResearchStatus.FAILED
+                job.error_code = "RESEARCH_INTERRUPTED"
                 job.completed_at = utc_now()
-                job.filters = result.get("user_filters", job.filters)
-                job.error_code = (result.get("errors") or [None])[0]
-                db.add(Report(research_id=identifier, report_data=report.model_dump(mode="json"),
-                    model_id=report.model_id or "deterministic", schema_version="1.0"))
-                db.add(_event_row(identifier, final_event, {"final_status": report.status}))
+                append_event(db, job, "research_failed", payload={"error_code": job.error_code, "final_status": "failed"})
+            db.commit()
+
+    def shutdown(self):
+        with self.lock:
+            for signal in self.cancel_signals.values():
+                signal.set()
+        self.pool.shutdown(wait=True)
+
+    def submit(self, request: ResearchRequest, owner: str):
+        if not self.ready:
+            raise AppError(503, "RESEARCH_UNAVAILABLE", "Research startup recovery was unavailable")
+        if not self.settings.ai_enabled:
+            raise AppError(403, "AI_DISABLED", "Research is disabled")
+        if not self.capacity.acquire(blocking=False):
+            raise AppError(429, "RESEARCH_QUEUE_FULL", "Research queue is full")
+        identifier = None
+        clarification = None
+        try:
+            with self.session_factory() as db:
+                if request.conversation_id:
+                    conversation = owned_conversation(db, str(request.conversation_id), owner, True)
+                    if conversation.archived:
+                        raise AppError(409, "CONVERSATION_ARCHIVED", "Conversation is archived")
+                    if db.scalar(select(ResearchJob.id).where(ResearchJob.conversation_id == conversation.id,
+                                                              ResearchJob.status.in_(ACTIVE)).limit(1)):
+                        raise AppError(409, "CONVERSATION_BUSY", "Conversation already has an active research job")
+                    request, clarification = resolve_followup(db, conversation.id, request, self.settings)
+                else:
+                    conversation = Conversation(user_id=owner, title=request.question[:255])
+                    db.add(conversation)
+                    db.flush()
+                identifier = str(uuid4())
+                job = ResearchJob(id=identifier, user_id=owner, conversation_id=conversation.id,
+                                  checkpoint_thread_id=str(uuid4()), question=request.question,
+                                  filters=request.model_dump(mode="json", exclude={"question", "conversation_id"}),
+                                  status=ResearchStatus.QUEUED)
+                db.add(job)
+                db.flush()
+                conversation.updated_at = utc_now()
                 db.commit()
-            return self.get_job(identifier)
-        except Exception as exc:
-            code = exc.code if isinstance(exc, AppError) else "RESEARCH_PERSISTENCE_FAILED" if isinstance(exc, SQLAlchemyError) else "RESEARCH_FAILED"
+                response = self._response(db, job)
+            signal = Event()
+            with self.lock:
+                self.cancel_signals[identifier] = signal
             try:
+                self.pool.submit(self._worker, identifier, request, signal, clarification)
+            except RuntimeError:
                 with self.session_factory() as db:
-                    job = db.get(ResearchJob, identifier)
-                    if job is not None and job.status == ResearchStatus.RUNNING:
+                    job = db.scalar(select(ResearchJob).where(ResearchJob.id == identifier).with_for_update())
+                    if job.status == ResearchStatus.QUEUED:
                         job.status = ResearchStatus.FAILED
-                        job.error_code = code
                         job.completed_at = utc_now()
+                        job.error_code = "RESEARCH_EXECUTOR_STOPPED"
+                        append_event(db, job, "research_failed", payload={"error_code": job.error_code, "final_status": "failed"})
                         db.commit()
-            except SQLAlchemyError:
-                pass
-            raise AppError(503, code, "Research could not be completed or persisted safely") from None
+                raise AppError(503, "RESEARCH_EXECUTOR_STOPPED", "Research executor is shutting down") from None
+            return response
+        except Exception:
+            self.capacity.release()
+            if identifier:
+                with self.lock:
+                    self.cancel_signals.pop(identifier, None)
+            raise
 
-    def _job(self, db, identifier: str):
-        owner = self._owner(db)
-        job = db.scalar(select(ResearchJob).where(ResearchJob.id == identifier, ResearchJob.user_id == owner))
-        if job is None:
-            raise AppError(404, "RESEARCH_NOT_FOUND", "Research job was not found")
-        return job
-
-    def get_job(self, identifier: str) -> ResearchJobResponse:
+    def _persist_event(self, identifier, event):
+        event_type = event.event_type
+        if event_type == "node_started":
+            event_type = START_EVENTS.get(event.agent_name, event_type)
+        elif event_type == "node_completed":
+            event_type = END_EVENTS.get(event.agent_name, event_type)
         with self.session_factory() as db:
-            job = self._job(db, identifier)
-            report = job.report
-            progress = db.scalar(select(func.count()).select_from(ResearchEvent).where(ResearchEvent.research_id == identifier))
-            return ResearchJobResponse(research_id=job.id, question=job.question, status=report.report_data["status"] if report else job.status.value,
-                created_at=job.created_at, started_at=job.started_at, completed_at=job.completed_at, error_code=job.error_code,
-                execution_progress=progress, report_available=report is not None)
+            job = db.scalar(select(ResearchJob).where(ResearchJob.id == identifier).with_for_update())
+            if job.status != ResearchStatus.RUNNING:
+                return
+            payload = event.model_dump(mode="json", exclude={"sequence", "event_type", "agent_name", "timestamp", "message"})
+            append_event(db, job, event_type, event.agent_name, payload)
+            db.commit()
 
-    def get_events(self, identifier: str) -> ResearchEventsResponse:
-        with self.session_factory() as db:
-            job = self._job(db, identifier)
-            events = [ExecutionEvent(sequence=event.sequence, event_type=event.event_type, agent_name=event.agent_name,
-                timestamp=event.created_at, **event.payload) for event in job.events]
-            return ResearchEventsResponse(research_id=identifier, events=events)
+    def _worker(self, identifier, request, signal, clarification=None):
+        try:
+            with self.session_factory() as db:
+                job = db.scalar(select(ResearchJob).where(ResearchJob.id == identifier).with_for_update())
+                if job.status != ResearchStatus.QUEUED:
+                    return
+                job.status = ResearchStatus.RUNNING
+                job.started_at = utc_now()
+                thread_id = job.checkpoint_thread_id
+                append_event(db, job, "research_started", "workflow")
+                db.commit()
+            ctx = self.context_factory(self.settings, self.session_factory,
+                                       event_sink=lambda event: self._persist_event(identifier, event))
+            ctx.cancelled = signal.is_set
+            with checkpoint_store(self.settings.checkpoint_db_path) as saver:
+                result = run_research(identifier, request, ctx, saver, thread_id, clarification=clarification)
+            report = result["final_report"]
+            with self.session_factory() as db:
+                job = db.scalar(select(ResearchJob).where(ResearchJob.id == identifier).with_for_update())
+                cancelled = signal.is_set() or job.cancel_requested_at is not None
+                if cancelled:
+                    report = report.model_copy(update={"status": "cancelled"})
+                job.status = ResearchStatus(report.status)
+                job.completed_at = utc_now()
+                job.error_code = "RESEARCH_CANCELLED" if cancelled else (result.get("errors") or [None])[0]
+                job.filters = {**result.get("user_filters", job.filters), "tickers": report.companies}
+                db.add(Report(research_id=identifier, report_data=report.model_dump(mode="json"),
+                              model_id=report.model_id or "deterministic", schema_version="1.0"))
+                event_type = ("research_cancelled" if cancelled else "research_failed" if report.status == "failed"
+                              else "research_completed")
+                append_event(db, job, event_type, "workflow", {"final_status": job.status.value,
+                             "statistics": report.execution_statistics.model_dump(), "error_code": job.error_code})
+                db.commit()
+        except Exception as exc:
+            logging.getLogger("finsight").warning("research_execution_failed category=%s", type(exc).__name__)
+            code = exc.code if isinstance(exc, AppError) else "RESEARCH_FAILED"
+            with self.session_factory() as db:
+                job = db.scalar(select(ResearchJob).where(ResearchJob.id == identifier).with_for_update())
+                if job and job.status in ACTIVE:
+                    cancelled = signal.is_set() or job.cancel_requested_at is not None
+                    job.status = ResearchStatus.CANCELLED if cancelled else ResearchStatus.FAILED
+                    job.error_code = "RESEARCH_CANCELLED" if cancelled else code
+                    job.completed_at = utc_now()
+                    append_event(db, job, "research_cancelled" if cancelled else "research_failed",
+                                 payload={"error_code": job.error_code, "final_status": job.status.value})
+                    db.commit()
+        finally:
+            with self.lock:
+                self.cancel_signals.pop(identifier, None)
+            self.capacity.release()
 
-    def get_report(self, identifier: str) -> ResearchReport:
+    def cancel(self, identifier, owner):
         with self.session_factory() as db:
-            job = self._job(db, identifier)
-            if job.report is None:
+            job = owned_job(db, identifier, owner, True)
+            if job.status not in ACTIVE:
+                return self._response(db, job)
+            job.cancel_requested_at = utc_now()
+            if job.status == ResearchStatus.QUEUED:
+                job.status = ResearchStatus.CANCELLED
+                job.completed_at = utc_now()
+                append_event(db, job, "research_cancelled", payload={"final_status": "cancelled"})
+            db.commit()
+            with self.lock:
+                signal = self.cancel_signals.get(identifier)
+                if signal:
+                    signal.set()
+            return self._response(db, job)
+
+    def _response(self, db, job):
+        progress = db.scalar(select(func.count()).select_from(ResearchEvent).where(ResearchEvent.research_id == job.id))
+        return ResearchJobResponse(research_id=job.id, question=job.question, status=job.status.value,
+            created_at=job.created_at, started_at=job.started_at, completed_at=job.completed_at, error_code=job.error_code,
+            execution_progress=progress, report_available=job.report is not None, conversation_id=job.conversation_id)
+
+    def get_job(self, identifier, owner):
+        with self.session_factory() as db:
+            return self._response(db, owned_job(db, identifier, owner))
+
+    def event_batch(self, identifier, owner, after=-1):
+        with self.session_factory() as db:
+            job = owned_job(db, identifier, owner)
+            rows = db.scalars(select(ResearchEvent).where(ResearchEvent.research_id == identifier,
+                             ResearchEvent.sequence > after).order_by(ResearchEvent.sequence)).all()
+            events = [ExecutionEvent(sequence=row.sequence, event_type=row.event_type, agent_name=row.agent_name,
+                                     timestamp=row.created_at, **row.payload) for row in rows]
+            return events, job.status not in ACTIVE
+
+    def get_events(self, identifier, owner):
+        events, _ = self.event_batch(identifier, owner)
+        return ResearchEventsResponse(research_id=identifier, events=events)
+
+    def get_report(self, identifier, owner):
+        with self.session_factory() as db:
+            job = owned_job(db, identifier, owner)
+            if not job.report:
                 raise AppError(404, "REPORT_NOT_AVAILABLE", "Research report is not available")
             return ResearchReport.model_validate(job.report.report_data)
+
+    def get_checkpoint(self, identifier, owner):
+        with self.session_factory() as db:
+            thread_id = owned_job(db, identifier, owner).checkpoint_thread_id
+        if not thread_id or not self.settings.checkpoint_db_path.exists():
+            raise AppError(404, "CHECKPOINT_NOT_FOUND", "Checkpoint is not available")
+        with checkpoint_store(self.settings.checkpoint_db_path) as saver:
+            graph = build_graph(self.context_factory(self.settings, self.session_factory), saver)
+            snapshot = graph.get_state(checkpoint_config(thread_id))
+            if not snapshot.values:
+                raise AppError(404, "CHECKPOINT_NOT_FOUND", "Checkpoint is not available")
+            return {"research_id": identifier, "thread_id": thread_id, "next_nodes": list(snapshot.next),
+                    "status": snapshot.values.get("status"), "created_at": snapshot.created_at}
 
 
 @lru_cache

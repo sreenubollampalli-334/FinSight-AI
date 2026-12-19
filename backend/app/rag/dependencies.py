@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from functools import lru_cache
-from ipaddress import ip_address
 
-from fastapi import Depends, Request
+from fastapi import Depends
 
+from app.auth.dependencies import current_user
 from app.config import Settings, get_settings
 from app.core.exceptions import AppError
 from app.rag.embeddings import create_embeddings
@@ -22,13 +22,9 @@ class AIService:
     rag: RagService
 
 
-def require_local_ai(request: Request, settings: Settings = Depends(get_settings)):
-    try:
-        local = request.client is not None and ip_address(request.client.host).is_loopback
-    except ValueError:
-        local = False
-    if not (settings.ai_enabled and settings.app_env.lower() == "development" and local):
-        raise AppError(403, "AI_DISABLED", "AI endpoints are enabled only for local development")
+def require_local_ai(settings: Settings = Depends(get_settings), user=Depends(current_user)):
+    if not settings.ai_enabled:
+        raise AppError(403, "AI_DISABLED", "AI endpoints are disabled")
 
 
 @lru_cache

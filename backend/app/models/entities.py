@@ -104,6 +104,9 @@ class ResearchJob(Base):
 
     id: Mapped[str] = mapped_column(CHAR(36), primary_key=True, default=new_uuid)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"))
+    conversation_id: Mapped[str | None] = mapped_column(ForeignKey("conversations.id", ondelete="RESTRICT"), index=True)
+    checkpoint_thread_id: Mapped[str | None] = mapped_column(CHAR(36), unique=True)
+    cancel_requested_at: Mapped[datetime | None] = mapped_column(DateTime)
     question: Mapped[str] = mapped_column(Text)
     filters: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     status: Mapped[ResearchStatus] = mapped_column(
@@ -168,5 +171,43 @@ class Feedback(Base):
     comment: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
 
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, default=utc_now, onupdate=utc_now)
+
     user: Mapped["User"] = relationship(back_populates="feedback")
     research: Mapped["ResearchJob"] = relationship(back_populates="feedback")
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+    __table_args__ = (Index("ix_conversations_owner_updated", "user_id", "updated_at"),)
+
+    id: Mapped[str] = mapped_column(CHAR(36), primary_key=True, default=new_uuid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"))
+    title: Mapped[str] = mapped_column(String(255))
+    archived: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, onupdate=utc_now)
+
+
+class RefreshToken(Base):
+    __tablename__ = "refresh_tokens"
+    __table_args__ = (Index("ix_refresh_family", "family_id"),)
+
+    id: Mapped[str] = mapped_column(CHAR(36), primary_key=True, default=new_uuid)
+    family_id: Mapped[str] = mapped_column(CHAR(36))
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime)
+    replaced_by_id: Mapped[str | None] = mapped_column(CHAR(36))
+
+
+class SavedReport(Base):
+    __tablename__ = "saved_reports"
+    __table_args__ = (UniqueConstraint("user_id", "report_id", name="uq_saved_report_owner"),)
+
+    id: Mapped[str] = mapped_column(CHAR(36), primary_key=True, default=new_uuid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
+    report_id: Mapped[str] = mapped_column(ForeignKey("reports.id", ondelete="RESTRICT"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)

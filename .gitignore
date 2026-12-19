@@ -29,3 +29,7 @@ storage/*
 # OS
 .DS_Store
 Thumbs.db
+# SQLite checkpoint sidecar files
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal

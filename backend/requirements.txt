@@ -26,3 +26,5 @@ pwdlib[argon2]
 python-multipart
 pytest
 pytest-asyncio
+langgraph-checkpoint-sqlite
+email-validator

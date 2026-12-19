@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -11,7 +12,7 @@ ResearchIntent = Literal[
     "qualitative_research", "financial_metric", "financial_calculation", "historical_trend",
     "company_comparison", "mixed_research", "clarification_required", "unsupported_question",
 ]
-ReportStatus = Literal["completed", "partial", "insufficient_evidence", "clarification_required", "failed"]
+ReportStatus = Literal["completed", "partial", "insufficient_evidence", "clarification_required", "failed", "cancelled"]
 
 
 class ResearchRequest(BaseModel):
@@ -20,6 +21,7 @@ class ResearchRequest(BaseModel):
         "tickers": ["AAPL", "MSFT"], "fiscal_year": 2026,
     }]})
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    conversation_id: UUID | None = None
     tickers: list[Ticker] = Field(default_factory=list, max_length=2)
     fiscal_year: FiscalYear | None = None
     start_year: FiscalYear | None = None
@@ -112,6 +114,7 @@ class ExecutionEvent(BaseModel):
     event_type: str
     agent_name: str | None = None
     timestamp: datetime
+    message: str | None = None
     duration_ms: int | None = None
     statistics: ExecutionStats = Field(default_factory=ExecutionStats)
     error_code: str | None = None
@@ -126,6 +129,7 @@ class ResearchJobResponse(BaseModel):
     started_at: datetime | None = None
     completed_at: datetime | None = None
     error_code: str | None = None
+    conversation_id: str | None = None
     execution_progress: int
     report_available: bool
 

@@ -119,6 +119,9 @@ def make_plan(request: ResearchRequest) -> ResearchPlan:
 def supervisor(state, ctx):
     request = ResearchRequest.model_validate({**state["user_filters"], "question": state["question"]})
     plan = make_plan(request)
+    if state.get("memory_clarification"):
+        plan = ResearchPlan(intent="clarification_required", companies=[], fiscal_years=[], metrics=[],
+                            objective="Resolve conversation reference", message=state["memory_clarification"])
     request, _ = effective_request(request)
     return {"research_plan": plan, "research_intent": plan.intent, "companies": plan.companies,
             "fiscal_years": plan.fiscal_years, "required_metrics": plan.metrics,

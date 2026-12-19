@@ -31,5 +31,7 @@ class ResearchStatus(str, Enum):
     RUNNING = "running"
     COMPLETED = "completed"
     PARTIAL = "partial"
+    INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    CLARIFICATION_REQUIRED = "clarification_required"
     FAILED = "failed"
     CANCELLED = "cancelled"

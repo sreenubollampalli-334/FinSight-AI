@@ -5,6 +5,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from app.auth.dependencies import require_admin
 from app.config import Settings, get_settings
 from app.core.exceptions import AppError
 from app.database.session import get_db
@@ -64,7 +65,7 @@ def list_documents(
 
 
 @router.post("/documents/ingest", response_model=JobResponse, status_code=202,
-             dependencies=[Depends(require_local_ingestion)])
+             dependencies=[Depends(require_admin), Depends(require_local_ingestion)])
 def ingest_document(
     request: IngestionRequest, background: BackgroundTasks,
     db: Session = Depends(get_db), service: IngestionService = Depends(get_ingestion_service),
@@ -80,7 +81,7 @@ def ingest_document(
     return response
 
 
-@router.get("/ingestion/{job_id}", response_model=JobResponse)
+@router.get("/ingestion/{job_id}", response_model=JobResponse, dependencies=[Depends(require_admin)])
 def ingestion_progress(job_id: UUID, db: Session = Depends(get_db)):
     job = db.get(IngestionJob, str(job_id))
     if job is None:
@@ -88,7 +89,7 @@ def ingestion_progress(job_id: UUID, db: Session = Depends(get_db)):
     return job
 
 
-@router.get("/documents/{filing_id}", response_model=FilingDetailResponse)
+@router.get("/documents/{filing_id}", response_model=FilingDetailResponse, dependencies=[Depends(require_admin)])
 def document_details(filing_id: UUID, db: Session = Depends(get_db)):
     filing = db.scalar(select(Filing).where(Filing.id == str(filing_id)).options(selectinload(Filing.ingestion_jobs)))
     if filing is None:

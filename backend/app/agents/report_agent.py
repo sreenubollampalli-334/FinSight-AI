@@ -10,7 +10,9 @@ def report_agent(state, ctx):
     rejected = state.get("rejected_claims", [])
     errors = state.get("errors", [])
     intent = plan.intent if plan else "unsupported_question"
-    if intent == "clarification_required":
+    if "RESEARCH_CANCELLED" in errors:
+        status = "cancelled"
+    elif intent == "clarification_required":
         status = "clarification_required"
     elif intent == "unsupported_question" and plan is not None:
         status = "insufficient_evidence"

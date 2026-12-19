@@ -233,9 +233,10 @@ def verification_agent(state, ctx):
         try:
             ctx.remaining()
             retries += 1
-        except AppError:
+            ctx.event("verification", "verification_retry", {"retry_count": retries})
+        except AppError as exc:
             queries, retry_tool_ids = [], []
-            errors.append("RESEARCH_TIMEOUT")
+            errors.append(exc.code)
     if rejected and not queries and not retry_tool_ids:
         limitations.append("Unsupported or insufficiently supported claims were excluded from the report.")
     return {"claims": candidates, "verified_claims": list(verified.values()), "rejected_claims": list(rejected.values()),

@@ -29,7 +29,8 @@ def error_response(
 
 
 async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
-    return error_response(request, exc.status_code, exc.code, exc.message)
+    return error_response(request, exc.status_code, exc.code, exc.message,
+                          {"WWW-Authenticate": "Bearer"} if exc.status_code == 401 else None)
 
 
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:

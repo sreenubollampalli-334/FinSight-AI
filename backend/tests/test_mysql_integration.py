@@ -33,6 +33,6 @@ def test_mysql_connection(mysql_connection):
 def test_mysql_migrated_schema(mysql_connection):
     schema = inspect(mysql_connection)
     assert set(Base.metadata.tables) <= set(schema.get_table_names())
-    assert mysql_connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0002_filing_metadata"
+    assert mysql_connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0003_research_auth"
     for name, table in Base.metadata.tables.items():
         assert set(table.columns.keys()) == {column["name"] for column in schema.get_columns(name)}

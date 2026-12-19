@@ -8,7 +8,6 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
 
 from app.agents.supervisor import make_plan
 from app.config import Settings, get_settings
@@ -20,7 +19,7 @@ from app.models.enums import FilingStatus, FormType, ResearchStatus
 from app.schemas.rag import Evidence, SearchResponse
 from app.schemas.research import ResearchRequest
 from app.schemas.verification import QualitativeDrafts, QualitativeVerdicts, ResearchClaim
-from app.services.research_service import ResearchService, get_research_service, provision_dev_user
+from app.services.research_service import ResearchService, get_research_service
 from app.services.sec import filing_url
 from app.services.verification_service import financial_proofs, verify_document_claim, verify_financial_claim
 from app.tools.financial_tools import build_financial_tools
@@ -84,8 +83,8 @@ class MockRetrieval:
 
 
 @pytest.fixture
-def environment(local_service):
-    engine = create_engine("sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False})
+def environment(local_service, tmp_path):
+    engine = create_engine(f"sqlite:///{tmp_path / 'research-app.sqlite3'}", connect_args={"check_same_thread": False})
     Base.metadata.create_all(engine)
     sessions = sessionmaker(bind=engine, expire_on_commit=False)
     with sessions() as db:
@@ -305,47 +304,237 @@ def test_budgets_and_partial_results(environment):
     assert result["final_report"].status == "failed" and "RESEARCH_TIMEOUT" in result["errors"]
 
 
-def test_persistence_api_and_access(environment):
+def test_persistence_api_and_access(environment, tmp_path):
+    from app.database.session import get_db
+    from app.auth.dependencies import current_user
+    from app.models import User
+    from time import sleep
     settings, sessions, context = environment
     with sessions() as db:
-        owner = provision_dev_user(db, settings)
-    settings = settings.model_copy(update={"research_dev_user_id": owner})
+        user = User(email="fixture@example.com", full_name="Fixture", password_hash="unused")
+        db.add(user)
+        db.commit()
+    settings = settings.model_copy(update={"checkpoint_db_path": tmp_path / "checkpoint.sqlite3"})
     def factory(config, sessions_arg, event_sink=None):
         return context(config, event_sink=event_sink)
     service = ResearchService(settings, sessions, factory)
     app.dependency_overrides[get_settings] = lambda: settings
     app.dependency_overrides[get_research_service] = lambda: service
+    app.dependency_overrides[current_user] = lambda: user
+    def db_session():
+        with sessions() as db:
+            yield db
+    app.dependency_overrides[get_db] = db_session
     try:
         with TestClient(app, client=("127.0.0.1", 50001)) as client:
             response = client.post("/api/research", json={"question": "Calculate Apple's net profit margin FY 2026"})
-            assert response.status_code == 201
+            assert response.status_code == 202
             identifier = response.json()["research_id"]
-            assert client.get(f"/api/research/{identifier}").json()["status"] == "completed"
+            for _ in range(100):
+                status = client.get(f"/api/research/{identifier}").json()["status"]
+                if status not in {"queued", "running"}:
+                    break
+                sleep(0.05)
+            assert status == "completed"
             events = client.get(f"/api/research/{identifier}/events").json()["events"]
             assert [event["sequence"] for event in events] == list(range(len(events)))
-            assert events[-1]["event_type"] == "research_finished"
+            assert events[-1]["event_type"] == "research_completed"
             assert client.get(f"/api/reports/{identifier}").json()["verified_claims"]
+            assert client.get(f"/api/research/{identifier}/checkpoint").json()["status"] == "completed"
+            assert client.get(f"/api/research/{identifier}/stream", headers={"Last-Event-ID": str(len(events)-2)}).text.count("event: research_completed") == 1
             assert client.post("/api/research", json={"question": "x", "tickers": ["UNKNOWN"]}).status_code == 422
-        with TestClient(app, client=("192.0.2.1", 50000)) as remote:
-            assert remote.get(f"/api/research/{identifier}").status_code == 403
+            assert client.post(f"/api/reports/{identifier}/save").status_code == 200
+            assert client.get("/api/reports/saved").json()["total"] == 1
+            assert client.post(f"/api/research/{identifier}/feedback", json={"rating": 5}).status_code == 200
+            assert client.get("/api/history").json()["total"] == 1
+            assert client.get("/api/history?search=margin&ticker=AAPL&status=completed&limit=1").json()["total"] == 1
+            assert client.get("/api/history?search=unrelated").json()["total"] == 0
+            assert client.post(f"/api/reports/{identifier}/save").status_code == 200
+            assert client.get("/api/reports/saved").json()["total"] == 1
+            assert client.delete(f"/api/reports/{identifier}/save").status_code == 204
+            assert client.get("/api/reports/saved").json()["total"] == 0
+            assert client.post(f"/api/research/{identifier}/feedback", json={"rating": 4, "comment": "Updated"}).status_code == 200
+            assert client.get(f"/api/research/{identifier}/feedback").json()["rating"] == 4
+            assert client.post(f"/api/research/{identifier}/cancel").json()["status"] == "completed"
+            app.dependency_overrides[current_user] = lambda: User(id=str(uuid4()))
+            assert client.get(f"/api/research/{identifier}").status_code == 404
+            for path in (f"/api/research/{identifier}/events", f"/api/research/{identifier}/stream",
+                         f"/api/research/{identifier}/checkpoint", f"/api/reports/{identifier}",
+                         f"/api/research/{identifier}/feedback",
+                         f"/api/conversations/{response.json()['conversation_id']}"):
+                assert client.get(path).status_code == 404
+            assert client.post(f"/api/research/{identifier}/cancel").status_code == 404
+            assert client.post(f"/api/reports/{identifier}/save").status_code == 404
+            assert client.post(f"/api/research/{identifier}/feedback", json={"rating": 5}).status_code == 404
         with sessions() as db:
             assert db.scalar(select(func.count()).select_from(Report)) == 1
     finally:
         app.dependency_overrides.clear()
 
 
-def test_persistence_failure_marks_job_failed(environment, monkeypatch):
+def test_persistence_failure_marks_job_failed(environment, monkeypatch, tmp_path):
+    from app.models import User
+    from time import sleep
     settings, sessions, context = environment
     with sessions() as db:
-        identifier = provision_dev_user(db, settings)
-    service = ResearchService(settings.model_copy(update={"research_dev_user_id": identifier}), sessions,
+        user = User(email="fixture@example.com", full_name="Fixture", password_hash="unused")
+        db.add(user)
+        db.commit()
+    service = ResearchService(settings.model_copy(update={"checkpoint_db_path": tmp_path / "checkpoint.sqlite3"}), sessions,
         lambda settings, factory, event_sink: context(settings, event_sink=event_sink))
     def fail_event(*args):
         raise AppError(503, "RESEARCH_PERSISTENCE_FAILED", "Simulated database error")
     monkeypatch.setattr(service, "_persist_event", fail_event)
-    with pytest.raises(AppError) as error:
-        service.execute(ResearchRequest(question="Apple business risks"))
-    assert error.value.code == "RESEARCH_PERSISTENCE_FAILED"
+    response = service.submit(ResearchRequest(question="Apple business risks"), user.id)
+    service.pool.shutdown(wait=True)
     with sessions() as db:
-        job = db.scalar(select(ResearchJob))
+        job = db.get(ResearchJob, response.research_id)
         assert job.status == ResearchStatus.FAILED and job.report is None
+
+
+
+def test_checkpoint_report_only_continuation(environment, tmp_path):
+    from app.memory.checkpoints import checkpoint_config, checkpoint_store, restore_report_only
+    settings, _, context = environment
+    path = tmp_path / "resume.sqlite3"
+    thread = str(uuid4())
+    request = ResearchRequest(question="Apple revenue FY 2026")
+    state = {"research_id": str(uuid4()), "question": request.question,
+             "user_filters": request.model_dump(mode="json", exclude={"question"}), "status": "running"}
+    with checkpoint_store(path) as saver:
+        graph = build_graph(context(), saver, interrupt_before=["report"])
+        graph.invoke(state, config=checkpoint_config(thread))
+        assert graph.get_state(checkpoint_config(thread)).next == ("report",)
+    with checkpoint_store(path) as saver:
+        fresh = context()
+        graph = build_graph(fresh, saver)
+        result = restore_report_only(graph, thread, fresh)
+        assert result["final_report"].status == "completed"
+        assert result["final_report"].verified_claims
+        assert fresh.tool_calls == 1
+        assert fresh.llm.calls == []
+        with pytest.raises(AppError):
+            restore_report_only(graph, thread, fresh)
+
+
+def test_memory_context_and_limits(environment, tmp_path):
+    from app.models import User, Conversation
+    from app.memory.conversation import resolve_followup
+    settings, sessions, context = environment
+    with sessions() as db:
+        user = User(email="memory@example.com", full_name="Memory", password_hash="unused")
+        db.add(user)
+        db.flush()
+        conversation = Conversation(user_id=user.id, title="Research")
+        other = Conversation(user_id=user.id, title="Other")
+        db.add_all([conversation, other])
+        db.flush()
+        job = ResearchJob(user_id=user.id, conversation_id=conversation.id, question="Apple revenue FY 2026",
+                          status=ResearchStatus.COMPLETED)
+        db.add(job)
+        db.commit()
+        report = run_research(job.id, ResearchRequest(question=job.question), context())["final_report"]
+        db.add(Report(research_id=job.id, report_data=report.model_dump(mode="json"),
+                      model_id="deterministic", schema_version="1.0"))
+        db.commit()
+        question = ResearchRequest(question="What about its net profit margin?")
+        resolved, clarification = resolve_followup(db, conversation.id, question, settings)
+        assert clarification is None and resolved.tickers == ["AAPL"] and resolved.fiscal_year == 2026
+        explicit, _ = resolve_followup(db, conversation.id, question.model_copy(update={"tickers": ["MSFT"], "fiscal_year": 2025}), settings)
+        assert explicit.tickers == ["MSFT"] and explicit.fiscal_year == 2025
+        isolated, _ = resolve_followup(db, other.id, question, settings)
+        assert not isolated.tickers and isolated.fiscal_year is None
+        limited, _ = resolve_followup(db, conversation.id, question, settings.model_copy(update={"max_conversation_context_tokens": 100}))
+        assert not limited.tickers and limited.fiscal_year is None
+        fresh = run_research("fresh", resolved, context())["final_report"]
+        assert fresh.execution_statistics.tool_call_count == 1
+        assert fresh.verified_claims[0].metric == "net_profit_margin"
+
+
+def test_cancel_and_recover_jobs(environment, tmp_path):
+    from app.models import User, Conversation
+    from threading import Event
+    from time import sleep
+    settings, sessions, context = environment
+    settings = settings.model_copy(update={"checkpoint_db_path": tmp_path / "cancel.sqlite3",
+                                           "max_concurrent_research_jobs": 1, "max_pending_research_jobs": 1})
+    with sessions() as db:
+        user = User(email="cancel@example.com", full_name="Cancel", password_hash="unused")
+        db.add(user)
+        db.commit()
+    entered, release = Event(), Event()
+    def factory(config, session_arg, event_sink=None):
+        entered.set()
+        release.wait(5)
+        return context(config, event_sink=event_sink)
+    service = ResearchService(settings, sessions, factory)
+    try:
+        running = service.submit(ResearchRequest(question="Apple revenue FY 2026"), user.id)
+        assert entered.wait(5)
+        with pytest.raises(AppError) as busy:
+            service.submit(ResearchRequest(question="Apple revenue FY 2026", conversation_id=running.conversation_id), user.id)
+        assert busy.value.code == "CONVERSATION_BUSY"
+        queued = service.submit(ResearchRequest(question="Microsoft revenue FY 2026"), user.id)
+        with pytest.raises(AppError) as full:
+            service.submit(ResearchRequest(question="Apple revenue FY 2026"), user.id)
+        assert full.value.code == "RESEARCH_QUEUE_FULL"
+        assert service.cancel(queued.research_id, user.id).status == "cancelled"
+        service.cancel(running.research_id, user.id)
+        release.set()
+        service.pool.shutdown(wait=True)
+        assert service.get_job(running.research_id, user.id).status == "cancelled"
+        assert service.get_events(running.research_id, user.id).events[-1].event_type == "research_cancelled"
+        assert service.get_events(queued.research_id, user.id).events[-1].event_type == "research_cancelled"
+        with sessions() as db:
+            orphan = ResearchJob(user_id=user.id, question="Interrupted", status=ResearchStatus.RUNNING)
+            db.add(orphan)
+            db.commit()
+        service.recover_interrupted()
+        assert service.get_job(orphan.id, user.id).status == "failed"
+        assert service.get_job(orphan.id, user.id).error_code == "RESEARCH_INTERRUPTED"
+    finally:
+        release.set()
+        service.shutdown()
+
+@pytest.mark.asyncio
+async def test_sse_heartbeat_disconnect_and_terminal():
+    from types import SimpleNamespace
+    from app.api.routes.research import stream
+    from app.schemas.research import ExecutionEvent
+    from datetime import datetime, timezone
+    identifier = uuid4()
+    owner = str(uuid4())
+
+    class FakeRequest:
+        disconnected = False
+
+        async def is_disconnected(self):
+            return self.disconnected
+
+    class FakeService:
+        settings = SimpleNamespace(sse_heartbeat_seconds=1)
+        terminal = False
+
+        def get_job(self, research_id, user_id):
+            assert research_id == str(identifier) and user_id == owner
+
+        def event_batch(self, research_id, user_id, cursor):
+            if self.terminal:
+                return [ExecutionEvent(sequence=1, event_type="research_completed", timestamp=datetime.now(timezone.utc))], True
+            return [], False
+
+    request, service = FakeRequest(), FakeService()
+    response = await stream(identifier, request, "-1", SimpleNamespace(id=owner), service)
+    async_iterator = response.body_iterator
+    heartbeat = await anext(async_iterator)
+    assert "event: heartbeat" in heartbeat and "\nid:" not in heartbeat
+    request.disconnected = True
+    with pytest.raises(StopAsyncIteration):
+        await anext(async_iterator)
+    request.disconnected = False
+    service.terminal = True
+    response = await stream(identifier, request, "0", SimpleNamespace(id=owner), service)
+    final = await anext(response.body_iterator)
+    assert final.startswith("id: 1\nevent: research_completed")
+    with pytest.raises(StopAsyncIteration):
+        await anext(response.body_iterator)

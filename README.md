@@ -33,14 +33,17 @@ $env:INGESTION_ENABLED = "true"
 ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Use the Swagger interface at [http://localhost:8000/docs](http://localhost:8000/docs) or these PowerShell requests in another terminal:
+Use the Swagger interface at [http://localhost:8000/docs](http://localhost:8000/docs) or these PowerShell requests in another terminal. Phase 9/10 requires authentication for ingestion, indexing, search, RAG and financial endpoints. Create an administrator with the interactive CLI described in the [authentication guide](docs/phase-09-10-memory-streaming-authentication.md), then obtain a bearer header with login:
 
 ```powershell
+$credentials = @{email="admin@example.com";password=Read-Host "Password" -MaskInput} | ConvertTo-Json
+$login = Invoke-RestMethod http://localhost:8000/api/auth/login -Method Post -ContentType 'application/json' -Body $credentials
+$headers = @{Authorization="Bearer $($login.access_token)"}
 Invoke-RestMethod http://localhost:8000/api/companies
 Invoke-RestMethod 'http://localhost:8000/api/companies/AAPL/filings?form_type=10-K&limit=2'
-$job = Invoke-RestMethod http://localhost:8000/api/documents/ingest -Method Post -ContentType 'application/json' -Body '{"ticker":"AAPL","form_type":"10-K"}'
-Invoke-RestMethod "http://localhost:8000/api/ingestion/$($job.id)"
-Invoke-RestMethod "http://localhost:8000/api/documents/$($job.filing_id)"
+$job = Invoke-RestMethod http://localhost:8000/api/documents/ingest -Method Post -ContentType 'application/json' -Body '{"ticker":"AAPL","form_type":"10-K"}' -Headers $headers
+Invoke-RestMethod "http://localhost:8000/api/ingestion/$($job.id)" -Headers $headers
+Invoke-RestMethod "http://localhost:8000/api/documents/$($job.filing_id)" -Headers $headers
 ```
 
 The optional `accession_number` field selects a particular recent filing instead of the newest matching filing. The ingestion CLI can also run one filing synchronously using `python -m app.cli ingest AAPL --form 10-K`. Enable local ingestion first.
@@ -98,9 +101,9 @@ The indexing command processes only the company's completed filings, skips uncha
 Examples in a second PowerShell terminal:
 
 ```powershell
-Invoke-RestMethod http://localhost:8000/api/indexing/status
-Invoke-RestMethod http://localhost:8000/api/search -Method Post -ContentType 'application/json' -Body '{"query":"What are the major risk factors?","ticker":"AAPL","fiscal_year":2026,"retrieval_mode":"hybrid","top_k":5}'
-Invoke-RestMethod http://localhost:8000/api/rag/query -Method Post -ContentType 'application/json' -Body '{"question":"What are Apple’s major business risk factors?","ticker":"AAPL","fiscal_year":2026}'
+Invoke-RestMethod http://localhost:8000/api/indexing/status -Headers $headers
+Invoke-RestMethod http://localhost:8000/api/search -Method Post -ContentType 'application/json' -Body '{"query":"What are the major risk factors?","ticker":"AAPL","fiscal_year":2026,"retrieval_mode":"hybrid","top_k":5}' -Headers $headers
+Invoke-RestMethod http://localhost:8000/api/rag/query -Method Post -ContentType 'application/json' -Body '{"question":"What are Apple’s major business risk factors?","ticker":"AAPL","fiscal_year":2026}' -Headers $headers
 ```
 
 The API permits explicit ticker, CIK, fiscal year, reporting period, form, section and accession filters. When company or period selection is ambiguous, it returns a clarification request rather than blending unrelated filings.
@@ -123,11 +126,11 @@ No additional embeddings, model calls, or database migrations are needed for the
 Example PowerShell requests:
 
 ```powershell
-Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/metrics?fiscal_year=2026&metric=revenue&metric=net_income'
-Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/ratios?fiscal_year=2026'
-Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/trends?metric=revenue&start_year=2024&end_year=2026'
-Invoke-RestMethod http://localhost:8000/api/financial/compare -Method Post -ContentType 'application/json' -Body '{"tickers":["AAPL","MSFT"],"fiscal_year":2026,"metrics":["revenue","net_profit_margin","free_cash_flow"]}'
-Invoke-RestMethod http://localhost:8000/api/rag/query -Method Post -ContentType 'application/json' -Body '{"ticker":"AAPL","fiscal_year":2026,"question":"Calculate net profit margin and free cash flow"}'
+Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/metrics?fiscal_year=2026&metric=revenue&metric=net_income' -Headers $headers
+Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/ratios?fiscal_year=2026' -Headers $headers
+Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/trends?metric=revenue&start_year=2024&end_year=2026' -Headers $headers
+Invoke-RestMethod http://localhost:8000/api/financial/compare -Method Post -ContentType 'application/json' -Body '{"tickers":["AAPL","MSFT"],"fiscal_year":2026,"metrics":["revenue","net_profit_margin","free_cash_flow"]}' -Headers $headers
+Invoke-RestMethod http://localhost:8000/api/rag/query -Method Post -ContentType 'application/json' -Body '{"ticker":"AAPL","fiscal_year":2026,"question":"Calculate net profit margin and free cash flow"}' -Headers $headers
 ```
 
 Annual facts use the default `fiscal_period=FY`. Direct quarterly facts support Q1, Q2 and Q3, whereas financial ratios and comparisons use annual periods. Supply `as_of=YYYY-MM-DD` to exclude filings made after the specified date. Missing or ambiguous facts have explicit statuses; Decimal values are serialized as strings.
@@ -138,31 +141,22 @@ The verified Apple and Microsoft FY 2026 examples are recorded in [Phase 6 finan
 
 FinSight now has a compiled LangGraph research workflow. The supervisor plans the research, the research agent checks available sources, retrieval and financial agents collect evidence, the verification agent checks claims, and the report agent assembles verified findings. Financial calculations use the existing deterministic tools. Qualitative claims must pass filing metadata checks and an independent structured evidence-support assessment.
 
-Research jobs, reports and ordered operational events are persisted in the existing MySQL tables. For this local development phase, provision a dedicated inactive test user. From `backend/`:
+Research jobs, reports and ordered operational events are persisted in MySQL.
+
+## Phases 9 and 10 � Conversation memory and authenticated research
+
+Create an account using `POST /api/auth/register`, then log in using `POST /api/auth/login`. Send the returned access token in the Authorization bearer header. Research submission returns HTTP 202 with a research and conversation ID. Poll the job or stream its persisted SSE progress.
+
+From `backend/`, generate a strong local JWT key and apply the latest additive migration:
 
 ```powershell
+$env:JWT_SECRET = ..\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"
 $env:AI_ENABLED = "true"
-..\.venv\Scripts\python.exe -m app.research_cli provision-dev-user
-# Set RESEARCH_DEV_USER_ID to the printed ID in backend/.env, or in this shell.
+..\.venv\Scripts\python.exe -m alembic upgrade head
 ..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-| Method and endpoint | Purpose |
-| --- | --- |
-| POST /api/research | Execute bounded research and persist its result |
-| GET /api/research/{research_id} | Job status, timestamps and progress |
-| GET /api/research/{research_id}/events | Ordered sanitized execution events |
-| GET /api/reports/{research_id} | Verified structured report |
-
-Example:
-
-```powershell
-$job = Invoke-RestMethod http://localhost:8000/api/research -Method Post -ContentType 'application/json' -Body '{"question":"Compare Apple and Microsoft revenue growth and net profit margin for fiscal year 2026","tickers":["AAPL","MSFT"],"fiscal_year":2026}'
-Invoke-RestMethod "http://localhost:8000/api/reports/$($job.research_id)"
-Invoke-RestMethod "http://localhost:8000/api/research/$($job.research_id)/events"
-```
-
-The existing single-agent `/api/rag/query` endpoint remains available. See [Phase 7/8 architecture, verification and operational details](docs/phase-07-08-multi-agent-verification.md) for the graph, limits, data boundaries and live verification results.
+Use a stable, securely stored JWT secret across restarts. See [Phases 9/10 API and operations](docs/phase-09-10-memory-streaming-authentication.md) for authentication, follow-ups, saved reports, feedback, checkpointing and frontend integration. Existing financial, search and RAG endpoints require a bearer token. Ingestion and indexing require an administrator.
 
 ## Backend structure
 
@@ -202,11 +196,11 @@ Reuse an existing virtual environment and existing `backend/.env` if present. Ed
 | `APP_NAME`, `APP_ENV` | Application name and environment |
 | `DB_HOST`, `DB_PORT`, `DB_NAME` | MySQL host, port (3306), database (finsight_ai) |
 | `DB_USER`, `DB_PASSWORD` | MySQL account credentials |
-| `CORS_ORIGINS` | JSON list of allowed origins, e.g. `["http://localhost:5173"]` |
+| `CORS_ALLOWED_ORIGINS` | JSON list of allowed origins, e.g. `["http://localhost:5173"]` |
 | `LOG_LEVEL` | DEBUG, INFO, WARNING, ERROR or CRITICAL (INFO by default) |
-| `JWT_SECRET` | Reserved for future authentication |
+| `JWT_SECRET` | Strong signing secret for JWT access tokens |
 | `GROQ_API_KEY`, `GOOGLE_API_KEY` | Optional provider keys, unused in Phase 1 |
-| `AI_ENABLED` | Enables AI endpoints explicitly in local development (false by default) |
+| `AI_ENABLED` | Enables authenticated AI endpoints (false by default) |
 | `LLM_PROVIDER`, `GROQ_MODEL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS` | Groq generation settings |
 | `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL`, `EMBEDDING_BATCH_SIZE`, `EMBEDDING_TOKENS_PER_MINUTE` | Embedding provider, model and pacing |
 | `AI_TIMEOUT_SECONDS`, `AI_RETRY_LIMIT` | Provider timeout and bounded retry settings |

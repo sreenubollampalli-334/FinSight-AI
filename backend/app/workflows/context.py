@@ -40,6 +40,7 @@ class RunContext:
         self._documents = documents
         self._tools = tools
         self.event_sink = event_sink
+        self.cancelled = lambda: False
         self.started = monotonic()
         self.lock = Lock()
         self.model_calls = self.llm_calls = self.embedding_calls = self.tool_calls = self.retrievals = 0
@@ -48,6 +49,8 @@ class RunContext:
         self.resolvers = {}
 
     def remaining(self) -> float:
+        if self.cancelled():
+            raise AppError(409, "RESEARCH_CANCELLED", "Research cancellation was requested")
         remaining = self.settings.max_research_seconds - (monotonic() - self.started)
         if remaining <= 0:
             raise AppError(504, "RESEARCH_TIMEOUT", "Research execution deadline was reached")
@@ -79,7 +82,7 @@ class RunContext:
         }))
         self.model_id = provider.model_id
         try:
-            with deadline_scope(self.started + self.settings.max_research_seconds):
+            with deadline_scope(self.started + self.settings.max_research_seconds, self.cancelled):
                 return schema.model_validate(provider.generate(messages, schema))
         except ValidationError:
             raise AppError(502, "RESEARCH_INVALID_MODEL_RESPONSE", "Invalid structured research output") from None
@@ -107,7 +110,7 @@ class RunContext:
             if self.retrievals >= self.settings.max_retrieval_queries:
                 raise AppError(429, "RESEARCH_RETRIEVAL_LIMIT", "Research retrieval-query budget was exhausted")
             self.retrievals += 1
-        with deadline_scope(self.started + self.settings.max_research_seconds):
+        with deadline_scope(self.started + self.settings.max_research_seconds, self.cancelled):
             return self.search_service().search(request)
 
     def invoke_tool(self, name: str, arguments: dict) -> dict:
@@ -125,14 +128,16 @@ class RunContext:
             if self.tool_calls >= self.settings.max_tool_calls:
                 raise AppError(429, "RESEARCH_TOOL_LIMIT", "Research financial-tool budget was exhausted")
             self.tool_calls += 1
-        with deadline_scope(self.started + self.settings.max_research_seconds):
-            return tool.invoke(validated.model_dump())
+        with deadline_scope(self.started + self.settings.max_research_seconds, self.cancelled):
+            result = tool.invoke(validated.model_dump())
+        self.event("financial", "financial_tool_completed")
+        return result
 
     def resolve_fact(self, fact, as_of):
         self.remaining()
         key = (fact.ticker, as_of)
         if key not in self.resolvers:
-            with self.session_factory() as db, deadline_scope(self.started + self.settings.max_research_seconds):
+            with self.session_factory() as db, deadline_scope(self.started + self.settings.max_research_seconds, self.cancelled):
                 self.resolvers[key] = self.financial.resolver(fact.ticker, fact.fiscal_year, fact.fiscal_period, as_of, db)
         return self.resolvers[key].resolve(fact.metric, fact.fiscal_year, fact.fiscal_period)
 

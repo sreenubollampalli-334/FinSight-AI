@@ -13,6 +13,9 @@ from app.core.exceptions import AppError
 from app.database.base import Base
 from app.database.session import get_db
 from app.main import app
+from app.auth.dependencies import current_user
+from app.models import User
+from app.models.enums import UserRole
 from app.models import Company, Filing, IngestionJob
 from app.models.enums import FormType, FilingStatus, IngestionStatus
 from app.services.chunking import create_chunks, TOKEN
@@ -140,6 +143,7 @@ def api_client(pipeline):
     app.dependency_overrides[get_ingestion_service] = lambda: service
     app.dependency_overrides[get_settings] = lambda: service.settings
     try:
+        app.dependency_overrides[current_user] = lambda: User(role=UserRole.ADMIN)
         with TestClient(app, client=("127.0.0.1", 50000)) as client:
             yield client, service
     finally:

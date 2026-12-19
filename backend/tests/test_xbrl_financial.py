@@ -15,6 +15,9 @@ from app.financial.fact_resolver import FactResolver
 from app.financial.metrics import CalculatedMetric as Ratio, FinancialMetric as Metric, METRICS
 from app.financial.xbrl_parser import parse_company_facts, parse_submissions
 from app.main import app
+from app.auth.dependencies import current_user
+from app.models import User
+from app.models.enums import UserRole
 from app.schemas.financial import CompareRequest
 from app.schemas.rag import RagRequest
 from app.services.companies import supported_company
@@ -252,6 +255,7 @@ def test_financial_api_validation(local_service):
     app.dependency_overrides[get_settings] = lambda: settings
     app.dependency_overrides[get_financial_service] = lambda: local_service
     try:
+        app.dependency_overrides[current_user] = lambda: User(role=UserRole.ADMIN)
         with TestClient(app, client=("127.0.0.1", 50000)) as client:
             response = client.get("/api/financial/AAPL/metrics?fiscal_year=2026&metric=revenue")
             assert response.status_code == 200 and response.json()["metrics"][0]["fact"]["value"] == "125"

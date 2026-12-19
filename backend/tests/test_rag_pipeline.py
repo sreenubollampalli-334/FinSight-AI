@@ -13,6 +13,9 @@ from app.core.exceptions import AppError
 from app.database.base import Base
 from app.database.session import get_db
 from app.main import app
+from app.auth.dependencies import current_user
+from app.models import User
+from app.models.enums import UserRole
 from app.models import Company, Filing
 from app.models.enums import FormType, FilingStatus
 from app.prompts.financial_research import build_prompt
@@ -255,6 +258,7 @@ def test_ai_api_validation_and_guard(pipeline):
     app.dependency_overrides[get_settings] = lambda: settings
     app.dependency_overrides[get_ai_service] = lambda: ai
     try:
+        app.dependency_overrides[current_user] = lambda: User(role=UserRole.ADMIN)
         with TestClient(app, client=("127.0.0.1", 50000)) as client:
             assert client.get("/api/indexing/status").status_code == 200
             assert client.post(f"/api/indexing/filings/{first}").json()["skipped_chunks"] == 3

@@ -1,7 +1,8 @@
 from app.models.entities import (
-    Company, Feedback, Filing, IngestionJob, Report, ResearchEvent, ResearchJob, User,
+    Conversation, RefreshToken, SavedReport, Company, Feedback, Filing, IngestionJob, Report, ResearchEvent, ResearchJob, User,
 )
 
 __all__ = [
-    "Company", "Feedback", "Filing", "IngestionJob", "Report", "ResearchEvent", "ResearchJob", "User",
+    "Company", "Conversation", "Feedback", "Filing", "IngestionJob", "RefreshToken",
+    "Report", "ResearchEvent", "ResearchJob", "SavedReport", "User",
 ]

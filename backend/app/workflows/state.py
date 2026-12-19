@@ -14,6 +14,7 @@ class ResearchState(TypedDict, total=False):
     research_id: str
     question: str
     normalized_question: str
+    memory_clarification: str | None
     user_filters: dict
     research_intent: ResearchIntent
     companies: list[str]
@@ -39,6 +40,7 @@ class ResearchState(TypedDict, total=False):
     citations: list[ResearchCitation]
     verification_results: Annotated[list[VerificationResult], merge_verifications]
     retry_count: int
+    model_id: str | None
     model_call_count: int
     tool_call_count: int
     execution_events: list[ExecutionEvent]

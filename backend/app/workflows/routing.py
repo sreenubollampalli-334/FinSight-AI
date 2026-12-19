@@ -1,5 +1,5 @@
 def _stopped(state):
-    return bool({"RESEARCH_TIMEOUT", "RESEARCH_RECURSION_LIMIT", "RESEARCH_NODE_FAILED"}.intersection(state.get("errors", [])))
+    return bool({"RESEARCH_CANCELLED", "RESEARCH_TIMEOUT", "RESEARCH_RECURSION_LIMIT", "RESEARCH_NODE_FAILED"}.intersection(state.get("errors", [])))
 
 
 def after_supervisor(state):

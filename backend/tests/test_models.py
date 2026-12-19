@@ -36,14 +36,14 @@ def research(db):
 def test_metadata_mysql_compatible():
     assert set(Base.metadata.tables) == {
         "users", "companies", "filings", "ingestion_jobs", "research_jobs",
-        "reports", "research_events", "feedback",
+        "reports", "research_events", "feedback", "conversations", "refresh_tokens", "saved_reports",
     }
     ddl = {name: str(CreateTable(table).compile(dialect=mysql.dialect()))
            for name, table in Base.metadata.tables.items()}
     assert "CHAR(10)" in ddl["companies"]
     assert "JSON" in ddl["research_jobs"] and "JSON" in ddl["reports"] and "JSON" in ddl["research_events"]
     assert all("ON DELETE RESTRICT" in ddl[name] for name in ddl if name not in {"users", "companies"})
-    assert "ENUM('queued','running','completed','partial','failed','cancelled')" in ddl["research_jobs"]
+    assert "ENUM('queued','running','completed','partial','insufficient_evidence','clarification_required','failed','cancelled')" in ddl["research_jobs"]
 
 
 def test_defaults_and_cik(db, research):

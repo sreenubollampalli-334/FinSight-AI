@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -64,11 +64,27 @@ class Settings(BaseSettings):
     max_retrieval_queries: int = Field(default=8, ge=1, le=20)
     max_evidence_passages: int = Field(default=18, ge=1, le=40)
     max_research_context_tokens: int = Field(default=16000, ge=2000, le=50000)
-    research_dev_user_id: str | None = None
-    cors_origins: list[str] = ["http://localhost:5173"]
+    jwt_algorithm: Literal["HS256", "HS384", "HS512"] = "HS256"
+    jwt_issuer: str = "finsight"
+    jwt_audience: str = "finsight-api"
+    access_token_expire_minutes: int = Field(15, ge=1, le=60)
+    refresh_token_expire_days: int = Field(7, ge=1, le=90)
+    cookie_secure: bool = False
+    cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    cors_origins: list[str] = Field(default=["http://localhost:5173"], validation_alias=AliasChoices("CORS_ALLOWED_ORIGINS", "cors_origins"))
+    checkpoint_db_path: Path = BACKEND_DIR.parent / "storage" / "checkpoints" / "research.sqlite3"
+    max_conversation_messages: int = Field(8, ge=1, le=20)
+    max_conversation_context_tokens: int = Field(4000, ge=100, le=12000)
+    max_conversation_summary_chars: int = Field(6000, ge=100, le=20000)
+    max_retained_conversation_context: int = Field(12000, ge=100, le=50000)
+    max_concurrent_research_jobs: int = Field(2, ge=1, le=8)
+    max_pending_research_jobs: int = Field(16, ge=1, le=100)
+    sse_heartbeat_seconds: float = Field(15, ge=1, le=60)
+    max_request_bytes: int = Field(65536, ge=4096, le=1048576)
+    auth_rate_limit: int = Field(20, ge=1, le=120)
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
-    @field_validator("storage_root", "chroma_persist_directory", "huggingface_model_path")
+    @field_validator("storage_root", "chroma_persist_directory", "huggingface_model_path", "checkpoint_db_path")
     @classmethod
     def resolve_storage_root(cls, path: Path | None) -> Path | None:
         return (BACKEND_DIR.parent / path).resolve() if path is not None else None
