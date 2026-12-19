@@ -1,0 +1,2 @@
+# Optional, installed only when the local Hugging Face provider is selected.
+sentence-transformers

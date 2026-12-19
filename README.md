@@ -71,6 +71,42 @@ storage/
 
 Files are gitignored. Read [Phases 2/3 implementation notes](docs/phase-02-03-financial-ingestion.md) for details on SEC limits, statuses, parsing and verification.
 
+## Phases 4 and 5 — Financial retrieval and RAG
+
+Completed filings can be indexed into local ChromaDB. The backend implements Google text embeddings, semantic retrieval, BM25 keyword ranking, reciprocal rank fusion (RRF), and a single-agent Groq financial research service. Answers are assembled from claims whose evidence IDs match selected passages and persisted SEC filing metadata.
+
+The defaults are `models/gemini-embedding-001` for embeddings and `openai/gpt-oss-120b` for generation. Configure `GOOGLE_API_KEY` and `GROQ_API_KEY` in the private backend .env. Keys are only needed when their provider is invoked.
+
+From `backend/`, enable the local AI functionality and index the existing Apple filing:
+
+```powershell
+$env:AI_ENABLED = "true"
+..\.venv\Scripts\python.exe -m app.rag.cli index --ticker AAPL
+..\.venv\Scripts\python.exe -m app.rag.cli status
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+The indexing command processes only the company's completed filings, skips unchanged chunk IDs and content hashes, and can safely resume after a partial failure. To index one filing directly, use `index --filing-id <id>`. Choose a separate collection or persistent directory when changing the embedding model.
+
+| Method and path | Purpose |
+| --- | --- |
+| POST /api/indexing/filings/{filing_id} | Index one completed filing |
+| GET /api/indexing/status | Collection identity, dimensions, companies and counts |
+| POST /api/search | Semantic, keyword or hybrid retrieval |
+| POST /api/rag/query | Single-agent financial answer and verified filing citations |
+
+Examples in a second PowerShell terminal:
+
+```powershell
+Invoke-RestMethod http://localhost:8000/api/indexing/status
+Invoke-RestMethod http://localhost:8000/api/search -Method Post -ContentType 'application/json' -Body '{"query":"What are the major risk factors?","ticker":"AAPL","fiscal_year":2026,"retrieval_mode":"hybrid","top_k":5}'
+Invoke-RestMethod http://localhost:8000/api/rag/query -Method Post -ContentType 'application/json' -Body '{"question":"What are Apple’s major business risk factors?","ticker":"AAPL","fiscal_year":2026}'
+```
+
+The API permits explicit ticker, CIK, fiscal year, reporting period, form, section and accession filters. When company or period selection is ambiguous, it returns a clarification request rather than blending unrelated filings.
+
+Chroma persists under `storage/chroma/local/`. Windows uses Chroma's Python segment implementation and compatible HNSW wheel to keep the portfolio-sized local index in its persistent brute-force buffer, avoiding a reproduced native-index crash. Keep each Windows collection below 5,000 vectors. The original native collection is retained separately under `storage/chroma/`. See [Phase 4/5 implementation notes](docs/phase-04-05-financial-rag.md) for detail.
+
 ## Backend structure
 
 ```text
@@ -113,8 +149,14 @@ Reuse an existing virtual environment and existing `backend/.env` if present. Ed
 | `LOG_LEVEL` | DEBUG, INFO, WARNING, ERROR or CRITICAL (INFO by default) |
 | `JWT_SECRET` | Reserved for future authentication |
 | `GROQ_API_KEY`, `GOOGLE_API_KEY` | Optional provider keys, unused in Phase 1 |
-| `LLM_PROVIDER`, `EMBEDDING_PROVIDER` | Future model providers |
-| `VECTOR_STORE`, `STORAGE_PROVIDER` | Future vector and local file storage settings |
+| `AI_ENABLED` | Enables AI endpoints explicitly in local development (false by default) |
+| `LLM_PROVIDER`, `GROQ_MODEL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS` | Groq generation settings |
+| `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL`, `EMBEDDING_BATCH_SIZE`, `EMBEDDING_TOKENS_PER_MINUTE` | Embedding provider, model and pacing |
+| `AI_TIMEOUT_SECONDS`, `AI_RETRY_LIMIT` | Provider timeout and bounded retry settings |
+| `VECTOR_STORE`, `CHROMA_PERSIST_DIRECTORY`, `CHROMA_COLLECTION_NAME` | Persistent vector collection identity and path |
+| `RETRIEVAL_TOP_K`, `RETRIEVAL_CANDIDATE_K`, `RRF_K`, `RAG_CONTEXT_CHARS` | Retrieval, ranking and context budget |
+| `HUGGINGFACE_MODEL_PATH` | Optional existing local all-MiniLM-L6-v2 model directory |
+| `STORAGE_PROVIDER` | Local file storage settings |
 | `SEC_USER_AGENT` | Declared application name and contact email for SEC requests |
 | `SEC_TIMEOUT_SECONDS`, `SEC_MAX_RESPONSE_BYTES` | Per-request HTTP timeout and decoded response limit |
 | `SEC_REQUESTS_PER_SECOND`, `SEC_RETRY_LIMIT`, `SEC_CACHE_SECONDS` | SEC throttling, bounded retries and JSON cache lifetime |

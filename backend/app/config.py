@@ -29,6 +29,22 @@ class Settings(BaseSettings):
     google_api_key: SecretStr = SecretStr("")
     llm_provider: str = "groq"
     embedding_provider: str = "google"
+    ai_enabled: bool = False
+    groq_model: str = "openai/gpt-oss-120b"
+    llm_temperature: float = Field(default=0.1, ge=0, le=1)
+    llm_max_tokens: int = Field(default=1800, ge=256, le=4096)
+    embedding_model: str = "models/gemini-embedding-001"
+    embedding_batch_size: int = Field(default=8, ge=1, le=50)
+    embedding_tokens_per_minute: int = Field(default=12000, ge=1000, le=1000000)
+    huggingface_model_path: Path | None = None
+    ai_timeout_seconds: float = Field(default=30, gt=0, le=120)
+    ai_retry_limit: int = Field(default=1, ge=0, le=3)
+    chroma_persist_directory: Path = BACKEND_DIR.parent / "storage" / "chroma" / "local"
+    chroma_collection_name: str = Field(default="finsight-financial-v1", min_length=3, max_length=63, pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]*[a-zA-Z0-9]$")
+    retrieval_top_k: int = Field(default=6, ge=1, le=12)
+    retrieval_candidate_k: int = Field(default=20, ge=1, le=100)
+    rrf_k: int = Field(default=60, ge=1, le=1000)
+    rag_context_chars: int = Field(default=22000, ge=2000, le=50000)
     vector_store: str = "chroma"
     storage_provider: str = "local"
     sec_user_agent: str = ""
@@ -46,10 +62,17 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173"]
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
-    @field_validator("storage_root")
+    @field_validator("storage_root", "chroma_persist_directory", "huggingface_model_path")
     @classmethod
-    def resolve_storage_root(cls, path: Path) -> Path:
-        return (BACKEND_DIR.parent / path).resolve()
+    def resolve_storage_root(cls, path: Path | None) -> Path | None:
+        return (BACKEND_DIR.parent / path).resolve() if path is not None else None
+
+    @field_validator("retrieval_candidate_k")
+    @classmethod
+    def validate_candidate_limit(cls, value: int, info) -> int:
+        if value < info.data.get("retrieval_top_k", 6):
+            raise ValueError("Retrieval candidate limit must be at least the top-k limit")
+        return value
 
     @field_validator("chunk_overlap")
     @classmethod
