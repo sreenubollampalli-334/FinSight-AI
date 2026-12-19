@@ -5,6 +5,7 @@ from typing import Protocol, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from app.core.exceptions import AppError
+from app.core.execution_deadline import check_deadline
 
 T = TypeVar("T")
 
@@ -19,6 +20,7 @@ def provider_call(call: Callable[[], T], provider: str, retries: int) -> T:
     """Translate provider failures without exposing their request/response payloads."""
     for attempt in range(retries + 1):
         try:
+            check_deadline()
             return call()
         except AppError:
             raise

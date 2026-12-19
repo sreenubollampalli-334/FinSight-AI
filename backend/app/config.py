@@ -57,8 +57,14 @@ class Settings(BaseSettings):
     chunk_size: int = Field(default=700, ge=100, le=2000)
     chunk_overlap: int = Field(default=100, ge=0, le=500)
     ingestion_enabled: bool = False
-    max_retries: int = Field(default=3, ge=0)
-    max_model_calls: int = Field(default=10, ge=1)
+    max_retries: int = Field(default=2, ge=0, le=5)
+    max_model_calls: int = Field(default=12, ge=1, le=40)
+    max_tool_calls: int = Field(default=16, ge=1, le=40)
+    max_research_seconds: float = Field(default=90, gt=0, le=300)
+    max_retrieval_queries: int = Field(default=8, ge=1, le=20)
+    max_evidence_passages: int = Field(default=18, ge=1, le=40)
+    max_research_context_tokens: int = Field(default=16000, ge=2000, le=50000)
+    research_dev_user_id: str | None = None
     cors_origins: list[str] = ["http://localhost:5173"]
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 

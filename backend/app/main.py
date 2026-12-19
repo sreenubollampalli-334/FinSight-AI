@@ -10,6 +10,8 @@ from app.api.routes.indexing import router as indexing_router
 from app.api.routes.search import router as search_router
 from app.api.routes.rag import router as rag_router
 from app.api.routes.financial import router as financial_router
+from app.api.routes.research import router as research_router
+from app.api.routes.reports import router as reports_router
 from app.config import get_settings
 from app.core.exceptions import (
     AppError, app_error_handler, database_error_handler, http_error_handler,
@@ -46,3 +48,5 @@ app.include_router(indexing_router)
 app.include_router(search_router)
 app.include_router(rag_router)
 app.include_router(financial_router)
+app.include_router(research_router)
+app.include_router(reports_router)

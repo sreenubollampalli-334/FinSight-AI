@@ -11,6 +11,7 @@ import httpx
 
 from app.config import Settings
 from app.core.exceptions import AppError
+from app.core.execution_deadline import check_deadline
 from app.models.enums import FormType
 from app.services.companies import normalize_cik
 from app.services.storage import LocalStorage
@@ -91,13 +92,16 @@ class SecClient:
         user_agent = self.settings.sec_user_agent.strip()
         if not re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+", user_agent) or "\n" in user_agent or "\r" in user_agent:
             raise AppError(503, "SEC_USER_AGENT_REQUIRED", "Configure SEC_USER_AGENT with an application name and contact email")
+        remaining = check_deadline()
+        timeout = min(self.settings.sec_timeout_seconds, remaining) if remaining is not None else self.settings.sec_timeout_seconds
         with httpx.Client(
-            timeout=self.settings.sec_timeout_seconds, follow_redirects=False,
+            timeout=timeout, follow_redirects=False,
             headers={"User-Agent": user_agent, "Accept": "*/*"}, transport=self.transport,
         ) as client:
             for attempt in range(self.settings.sec_retry_limit + 1):
                 retry_after = 0.0
                 _throttle(self.settings.sec_requests_per_second)
+                check_deadline()
                 try:
                     with client.stream("GET", url) as response:
                         status = response.status_code

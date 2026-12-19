@@ -134,6 +134,36 @@ Annual facts use the default `fiscal_period=FY`. Direct quarterly facts support 
 
 The verified Apple and Microsoft FY 2026 examples are recorded in [Phase 6 financial tools documentation](docs/phase-06-financial-tools.md), along with the formulas, source verification and available LangChain tools.
 
+## Phases 7 and 8 — Multi-agent research and claim verification
+
+FinSight now has a compiled LangGraph research workflow. The supervisor plans the research, the research agent checks available sources, retrieval and financial agents collect evidence, the verification agent checks claims, and the report agent assembles verified findings. Financial calculations use the existing deterministic tools. Qualitative claims must pass filing metadata checks and an independent structured evidence-support assessment.
+
+Research jobs, reports and ordered operational events are persisted in the existing MySQL tables. For this local development phase, provision a dedicated inactive test user. From `backend/`:
+
+```powershell
+$env:AI_ENABLED = "true"
+..\.venv\Scripts\python.exe -m app.research_cli provision-dev-user
+# Set RESEARCH_DEV_USER_ID to the printed ID in backend/.env, or in this shell.
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+| Method and endpoint | Purpose |
+| --- | --- |
+| POST /api/research | Execute bounded research and persist its result |
+| GET /api/research/{research_id} | Job status, timestamps and progress |
+| GET /api/research/{research_id}/events | Ordered sanitized execution events |
+| GET /api/reports/{research_id} | Verified structured report |
+
+Example:
+
+```powershell
+$job = Invoke-RestMethod http://localhost:8000/api/research -Method Post -ContentType 'application/json' -Body '{"question":"Compare Apple and Microsoft revenue growth and net profit margin for fiscal year 2026","tickers":["AAPL","MSFT"],"fiscal_year":2026}'
+Invoke-RestMethod "http://localhost:8000/api/reports/$($job.research_id)"
+Invoke-RestMethod "http://localhost:8000/api/research/$($job.research_id)/events"
+```
+
+The existing single-agent `/api/rag/query` endpoint remains available. See [Phase 7/8 architecture, verification and operational details](docs/phase-07-08-multi-agent-verification.md) for the graph, limits, data boundaries and live verification results.
+
 ## Backend structure
 
 ```text
