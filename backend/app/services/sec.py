@@ -137,12 +137,14 @@ class SecClient:
             except (ValueError, OSError):
                 pass
         try:
-            data = json.loads(self._request(url))
+            payload = self._request(url)
+            data = json.loads(payload)
         except (ValueError, UnicodeError):
             raise AppError(502, "SEC_INVALID_RESPONSE", "SEC response was not valid JSON") from None
         if not isinstance(data, dict):
             raise AppError(502, "SEC_INVALID_RESPONSE", "Unexpected SEC JSON structure")
-        self.storage.write_json(cache_path, data)
+        # Keep the original JSON numeric representation for later Decimal-based XBRL calculations.
+        self.storage.write_bytes(cache_path, payload)
         return data
 
     def ticker_mapping(self) -> dict[str, str]:

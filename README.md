@@ -107,6 +107,33 @@ The API permits explicit ticker, CIK, fiscal year, reporting period, form, secti
 
 Chroma persists under `storage/chroma/local/`. Windows uses Chroma's Python segment implementation and compatible HNSW wheel to keep the portfolio-sized local index in its persistent brute-force buffer, avoiding a reproduced native-index crash. Keep each Windows collection below 5,000 vectors. The original native collection is retained separately under `storage/chroma/`. See [Phase 4/5 implementation notes](docs/phase-04-05-financial-rag.md) for detail.
 
+## Phase 6 — Deterministic financial analysis
+
+Financial tools resolve SEC XBRL facts against the source filing's reporting dates and accession metadata. The service calculates financial ratios with Decimal arithmetic, compares two supported companies, and returns historical annual trends. Numerical questions for supported metrics in the RAG API route to these tools with structured financial evidence.
+
+No additional embeddings, model calls, or database migrations are needed for these financial operations. They use the existing XBRL snapshots and fetch missing company data through the SEC client when needed. Use the existing local development configuration (`APP_ENV=development`, `AI_ENABLED=true`) and start the backend on loopback.
+
+| Method and path | Purpose |
+| --- | --- |
+| GET /api/financial/{ticker}/metrics | XBRL facts by fiscal year, optional period, metric and as-of date |
+| GET /api/financial/{ticker}/ratios | Nine annual calculations with input facts and citations |
+| GET /api/financial/{ticker}/trends | Annual metric and year-over-year values over a year range |
+| POST /api/financial/compare | Two-company annual comparison |
+
+Example PowerShell requests:
+
+```powershell
+Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/metrics?fiscal_year=2026&metric=revenue&metric=net_income'
+Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/ratios?fiscal_year=2026'
+Invoke-RestMethod 'http://localhost:8000/api/financial/AAPL/trends?metric=revenue&start_year=2024&end_year=2026'
+Invoke-RestMethod http://localhost:8000/api/financial/compare -Method Post -ContentType 'application/json' -Body '{"tickers":["AAPL","MSFT"],"fiscal_year":2026,"metrics":["revenue","net_profit_margin","free_cash_flow"]}'
+Invoke-RestMethod http://localhost:8000/api/rag/query -Method Post -ContentType 'application/json' -Body '{"ticker":"AAPL","fiscal_year":2026,"question":"Calculate net profit margin and free cash flow"}'
+```
+
+Annual facts use the default `fiscal_period=FY`. Direct quarterly facts support Q1, Q2 and Q3, whereas financial ratios and comparisons use annual periods. Supply `as_of=YYYY-MM-DD` to exclude filings made after the specified date. Missing or ambiguous facts have explicit statuses; Decimal values are serialized as strings.
+
+The verified Apple and Microsoft FY 2026 examples are recorded in [Phase 6 financial tools documentation](docs/phase-06-financial-tools.md), along with the formulas, source verification and available LangChain tools.
+
 ## Backend structure
 
 ```text

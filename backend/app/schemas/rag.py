@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.models.enums import FormType
+from app.schemas.financial import CalculationResult, FactResult
 
 QueryText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 RetrievalMode = Literal["semantic", "keyword", "hybrid"]
@@ -147,6 +148,7 @@ class RagResponse(BaseModel):
     claims: list[DraftClaim]
     evidence_references: list[str]
     citations: list[Citation]
+    financial_evidence: list[FactResult | CalculationResult] = Field(default_factory=list)
     limitations: list[str]
     status: Literal["completed", "partial", "insufficient_evidence", "clarification_required"]
     model_id: str | None
