@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "CALC-EDGE-01",
+      "metric": "net_profit_margin",
+      "change": "zero_revenue",
+      "expected_status": "invalid_inputs",
+      "expected_value": null,
+      "expected_warning": "Division by zero"
+    },
+    {
+      "id": "CALC-EDGE-02",
+      "metric": "net_profit_margin",
+      "change": "negative_revenue",
+      "expected_status": "completed",
+      "expected_value": "-15",
+      "expected_warning": "Negative denominator"
+    },
+    {
+      "id": "CALC-EDGE-03",
+      "metric": "free_cash_flow",
+      "change": "negative_capex",
+      "expected_status": "completed",
+      "expected_value": "50",
+      "expected_warning": "Negative reported capital expenditure"
+    },
+    {
+      "id": "CALC-EDGE-04",
+      "metric": "debt_to_equity_ratio",
+      "change": "missing_long_term_debt",
+      "expected_status": "insufficient_data",
+      "expected_value": null,
+      "expected_warning": "complete, non-overlapping debt breakdown"
+    },
+    {
+      "id": "CALC-EDGE-05",
+      "metric": "net_profit_margin",
+      "change": "currency_mismatch",
+      "expected_status": "invalid_inputs",
+      "expected_value": null,
+      "expected_warning": "Incompatible monetary currencies"
+    },
+    {
+      "id": "CALC-EDGE-06",
+      "metric": "net_profit_margin",
+      "change": "quarterly_input",
+      "expected_status": "incompatible_periods",
+      "expected_value": null,
+      "expected_warning": "required current and adjacent prior reporting periods"
+    },
+    {
+      "id": "CALC-EDGE-07",
+      "metric": "return_on_equity",
+      "change": "none",
+      "expected_status": "completed",
+      "expected_value": "18.18181818181818181818181818"
+    },
+    {
+      "id": "CALC-EDGE-08",
+      "metric": "revenue",
+      "change": "historical_cutoff",
+      "expected_status": "insufficient_data",
+      "expected_value": null
+    }
+  ]
+}
+

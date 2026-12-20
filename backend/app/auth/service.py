@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from hmac import compare_digest, new as hmac_new
 from secrets import token_urlsafe
+import re
 from uuid import uuid4
 
 import jwt
@@ -82,7 +83,8 @@ def csrf_token(raw, settings):
 
 
 def check_csrf(raw, cookie, header, settings):
-    if not (raw and cookie and header and compare_digest(cookie, header)
+    if not (raw and cookie and header and re.fullmatch(r"[a-f0-9]{64}", cookie)
+            and re.fullmatch(r"[a-f0-9]{64}", header) and compare_digest(cookie, header)
             and compare_digest(cookie, csrf_token(raw, settings))):
         raise AppError(403, "CSRF_INVALID", "A valid CSRF token is required")
 

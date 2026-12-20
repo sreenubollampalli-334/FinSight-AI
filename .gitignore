@@ -33,3 +33,6 @@ Thumbs.db
 *.sqlite3-wal
 *.sqlite3-shm
 *.sqlite3-journal
+evaluation/finsight-eval-*/
+frontend/test-results/
+frontend/playwright-report/

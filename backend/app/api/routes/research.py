@@ -74,4 +74,4 @@ async def stream(research_id: UUID, request: Request, last_event_id: str | None 
             await asyncio.sleep(0.25)
 
     return StreamingResponse(generate(), media_type="text/event-stream",
-                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+                             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})

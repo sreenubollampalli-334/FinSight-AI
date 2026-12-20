@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { formatValue, safeSource } from "../utils";
 import { SSEDecoder, parseFrame, nextCursor } from "../hooks/useResearchStream";
-import { agentState, Timeline } from "../components/Timeline";
+import { Timeline } from "../components/Timeline";
+import { agentState } from "../components/agent-state";
 import {
   FinancialMetricCard,
   ComparisonResults,

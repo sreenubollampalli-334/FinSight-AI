@@ -27,7 +27,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../hooks/useTheme";
 import { Brand } from "../pages/Public";
 import { Button } from "../components/Common";
 import { notify } from "../toast";

@@ -85,6 +85,10 @@ export async function logout() {
   }
 }
 api.interceptors.request.use((config) => {
+  if (config.baseURL !== base.baseURL || !config.url?.startsWith("/") ||
+      config.url.startsWith("//") || config.url.includes("\\")) {
+    throw new Error("Untrusted API destination");
+  }
   if (session)
     config.headers.set("Authorization", "Bearer " + session.access_token);
   (config as typeof config & { sessionGeneration?: number }).sessionGeneration =

@@ -1,6 +1,80 @@
 # FinSight AI
 
-FinSight AI is a multi-agent financial research assistant under development. The backend uses FastAPI, SQLAlchemy and MySQL 8, and the frontend uses React, TypeScript and Vite.
+FinSight AI is a locally runnable full-stack financial research assistant. It combines source-linked SEC filings, deterministic financial analysis and six-agent LangGraph research in a React dashboard. Financial research usually requires navigating long filings, reconciling comparable periods and tracing calculations to their source. FinSight brings those tasks into one research workspace with explicit evidence and missing-data handling.
+
+## Product overview
+
+- Research companies and ask follow-up questions in persisted conversations.
+- Explore SEC annual and quarterly filing metadata, XBRL facts, ratios, historical trends and two-company comparisons.
+- Find filing passages through Gemini semantic search, BM25 keyword ranking and reciprocal rank fusion (RRF).
+- Use deterministic Decimal calculations and independently verified qualitative claims from Groq.
+- Inspect source-linked reports, live agent progress, saved research, feedback and authenticated administration.
+
+![FinSight research dashboard](docs/phase-13-screenshots/dashboard.png)
+
+[Research report](docs/phase-13-screenshots/research-report.png) · [Company comparison](docs/phase-13-screenshots/comparison.png) · [Mobile workspace](docs/phase-13-screenshots/research-mobile.png) · [Admin console](docs/phase-13-screenshots/admin-1440.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React and TypeScript] --> API[FastAPI]
+    API --> DB[(MySQL)]
+    API --> GRAPH[LangGraph supervisor]
+    GRAPH --> R[Research agent]
+    R --> RET[Retrieval agent]
+    R --> F[Financial agent]
+    RET --> CH[(Chroma and BM25)]
+    F --> SEC[SEC XBRL facts]
+    RET --> V[Verification agent]
+    F --> V
+    V --> REPORT[Report agent]
+    REPORT --> DB
+    GRAPH --> CP[(SQLite checkpoints)]
+    DB --> API
+    API -->|Authenticated SSE| UI
+    EDGAR[SEC EDGAR filings] --> CH
+```
+
+The stack includes Python 3.12, FastAPI, Pydantic, SQLAlchemy, Alembic, MySQL 8, LangGraph, SQLite checkpoints, persistent ChromaDB, Google Gemini embeddings, Groq, React, TypeScript, Vite, TanStack Query and Recharts. See the complete [architecture diagrams](docs/architecture.md) for data, authentication, verification, streaming and persistence flows.
+
+## Current local MVP status
+
+Phase 13 and 14 introduce reproducible evaluations, security hardening, a measured keyword-cache improvement and CI configuration.
+
+| Check | Measured result |
+| --- | --- |
+| Offline evaluation | 84/84 synthetic cases passed |
+| Limited live evaluation | 14/16 verified, 1 provider-rate-limited, 1 qualitative review pending |
+| Financial value assertions | 95/95 offline; 16/16 SEC-backed live |
+| Supplemental calculation edge cases | 8/8 passed |
+| Backend tests with local MySQL | 122 passed |
+| Frontend tests | 21 passed |
+| TypeScript, ESLint, production build | Passed |
+| Document index | 413 unique chunks across two FY2026 annual filings |
+
+All five companies have cached SEC facts dated December 19, 2026. The checked annual revenue, net income and assets are available for 2025 across all five, and 2026 for AAPL, MSFT and NVDA. AMZN and GOOGL return insufficient FY2026 annual data at this snapshot. Indexed qualitative coverage is currently AAPL (168 chunks) and MSFT (245 chunks). NVDA, AMZN and GOOGL have filing-discovery and financial data coverage, with document ingestion/indexing deferred. The [coverage report](evaluation/results/coverage.json) contains exact counts and accessions.
+
+See [Phase 13 evaluation](docs/phase-13-ai-evaluation.md), [Phase 14 finalization](docs/phase-14-finalization.md), and [evaluation instructions](evaluation/README.md) for measured outcomes, known dependency advisories and limitations. CI runs offline backend and frontend checks on pushes and pull requests using an isolated MySQL service. Its configuration has been validated locally and awaits a GitHub Actions run.
+
+## Evaluation quick start
+
+From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.run_evaluation --mode offline
+.\.venv\Scripts\python.exe -m evaluation.edge_cases
+.\.venv\Scripts\python.exe -m evaluation.coverage
+.\.venv\Scripts\python.exe -m evaluation.run_evaluation --mode live --max-cases 16 --max-model-calls 4 --max-embedding-requests 12 --max-seconds 240
+```
+
+The last command uses configured provider credentials. Run it only within an authorized free-tier quota. Results are stored under `evaluation/results/`.
+
+## Limitations and future improvements
+
+The application is a local portfolio MVP. Live qualitative accuracy requires a larger independently reviewed dataset, provider quota restricts research throughput, and two annual filings are indexed. Some Python dependencies have known unresolved advisories. Local queues and authentication throttling are process-local. The Windows vector store has a documented size constraint. Future work includes additional SEC filings, expanded manual evaluation, dependency patches and deployment hardening. Phase 12 cloud integration and deployment remain deferred.
+
+FinSight is a financial research aid. Its reports may be incomplete and should be checked against the cited original SEC disclosures before making financial decisions. It does not provide personalized investment advice.
 
 ## Phase 1 — Backend foundation
 
@@ -143,7 +217,7 @@ FinSight now has a compiled LangGraph research workflow. The supervisor plans th
 
 Research jobs, reports and ordered operational events are persisted in MySQL.
 
-## Phases 9 and 10 � Conversation memory and authenticated research
+## Phases 9 and 10 — Conversation memory and authenticated research
 
 Create an account using `POST /api/auth/register`, then log in using `POST /api/auth/login`. Send the returned access token in the Authorization bearer header. Research submission returns HTTP 202 with a research and conversation ID. Poll the job or stream its persisted SSE progress.
 
@@ -290,7 +364,7 @@ Remove-Item Env:RUN_MYSQL_INTEGRATION
 ```
 
 
-## Phase 11 � React financial research workspace
+## Phase 11 – React financial research workspace
 
 The frontend now integrates the real FastAPI authentication, financial tools, company discovery, research jobs, authenticated SSE progress, cited reports, history, saved reports, feedback and admin console. It provides dark/light themes and responsive layouts.
 

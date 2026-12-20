@@ -12,7 +12,8 @@ import {
   RotateCw,
 } from "lucide-react";
 import type { ResearchEvent, Status } from "../types";
-import { active, labels } from "../utils";
+import { labels } from "../utils";
+import {agentState} from "./agent-state";
 import { Panel } from "./Common";
 const agents = [
   { id: "supervisor", name: "Supervisor / Planner", icon: BrainCircuit },
@@ -22,37 +23,6 @@ const agents = [
   { id: "verification", name: "Verification Agent", icon: ShieldCheck },
   { id: "report", name: "Report Generation", icon: FileText },
 ];
-const starts = new Set([
-  "node_started",
-  "planning_started",
-  "research_started_agent",
-  "retrieval_started",
-  "financial_analysis_started",
-  "verification_started",
-  "report_generation_started",
-]);
-const ends = new Set([
-  "node_completed",
-  "planning_completed",
-  "retrieval_completed",
-  "verification_completed",
-  "report_completed",
-]);
-export function agentState(
-  events: ResearchEvent[],
-  id: string,
-  status: Status,
-) {
-  const matching = events.filter((e) => e.agent_name === id);
-  if (!matching.length) return active(status) ? "pending" : "skipped";
-  const last = matching.at(-1)!;
-  if (last.event_type === "node_failed") return "failed";
-  if (last.event_type === "verification_retry") return "retrying";
-  if (ends.has(last.event_type)) return "completed";
-  if (status === "cancelled") return "cancelled";
-  if (!active(status)) return "failed";
-  return starts.has(last.event_type) ? "running" : "running";
-}
 export function Timeline({
   events,
   status,

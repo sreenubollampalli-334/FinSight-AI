@@ -39,7 +39,7 @@ import {
 } from "../components/Common";
 import { BookmarkButton, ReportView } from "../components/Report";
 import { Timeline } from "../components/Timeline";
-import { suggestions } from "./Dashboard";
+import { suggestions } from "./suggestions";
 
 export function ResearchPage() {
   const { conversationId } = useParams();
@@ -137,7 +137,11 @@ export function ResearchPage() {
     enabled: !!currentId && !!current?.report_available,
     retry: false,
   });
-  useEffect(() => {
+  // A location change resets only the new-conversation form, preserving queued job state.
+  const locationKey = conversationId || "new:" + params.toString();
+  const [previousLocation, setPreviousLocation] = useState(locationKey);
+  if (previousLocation !== locationKey) {
+    setPreviousLocation(locationKey);
     if (!conversationId) {
       setQuestion(params.get("question") || "");
       setTickers(params.get("ticker") ? [params.get("ticker")!] : []);
@@ -146,7 +150,7 @@ export function ResearchPage() {
       setYear("");
       setOffset(0);
     }
-  }, [conversationId, params]);
+  }
   const activeJob =
     history.find((item) => active(item.status)) ||
     (current && active(current.status) ? current : undefined);

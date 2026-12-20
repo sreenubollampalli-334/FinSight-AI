@@ -101,7 +101,8 @@ class RunContext:
                     "ai_retry_limit": 0, "ai_timeout_seconds": min(self.remaining(), self.settings.ai_timeout_seconds),
                 })
                 provider = BudgetedEmbeddings(self, create_embeddings(settings))
-                self._search = HybridSearch(settings, get_ai_service().store, provider)
+                shared = get_ai_service()
+                self._search = HybridSearch(settings, shared.store, provider, keyword=shared.search.keyword)
             return self._search
 
     def retrieve(self, request):

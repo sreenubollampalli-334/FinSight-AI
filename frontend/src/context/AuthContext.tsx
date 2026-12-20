@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   getSession,
@@ -8,15 +8,8 @@ import {
   register,
   logout,
 } from "../api/client";
-import type { Session } from "../types";
+import { AuthContext } from "./auth-state";
 
-export const AuthContext = createContext<{
-  session: Session | null;
-  loading: boolean;
-  login: typeof login;
-  register: typeof register;
-  logout: () => Promise<void>;
-} | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState(getSession);
   const [loading, setLoading] = useState(

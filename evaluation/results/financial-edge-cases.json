@@ -1,0 +1,50 @@
+[
+  {
+    "id": "CALC-EDGE-01",
+    "passed": true,
+    "status": "invalid_inputs",
+    "value": null
+  },
+  {
+    "id": "CALC-EDGE-02",
+    "passed": true,
+    "status": "completed",
+    "value": "-15.00"
+  },
+  {
+    "id": "CALC-EDGE-03",
+    "passed": true,
+    "status": "completed",
+    "value": "50"
+  },
+  {
+    "id": "CALC-EDGE-04",
+    "passed": true,
+    "status": "insufficient_data",
+    "value": null
+  },
+  {
+    "id": "CALC-EDGE-05",
+    "passed": true,
+    "status": "invalid_inputs",
+    "value": null
+  },
+  {
+    "id": "CALC-EDGE-06",
+    "passed": true,
+    "status": "incompatible_periods",
+    "value": null
+  },
+  {
+    "id": "CALC-EDGE-07",
+    "passed": true,
+    "status": "completed",
+    "value": "18.181818181818181818181818181818181818181818181818"
+  },
+  {
+    "id": "CALC-EDGE-08",
+    "passed": true,
+    "status": "insufficient_data",
+    "value": null
+  }
+]

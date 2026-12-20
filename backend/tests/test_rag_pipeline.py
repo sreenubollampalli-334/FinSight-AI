@@ -139,6 +139,15 @@ def test_incremental_index_and_keyword_refresh(pipeline):
     assert found[0][0].chunk_id == new_chunk["chunk_id"]
 
 
+def test_shared_keyword_cache_invalidation(pipeline):
+    ai, _, settings, provider, _, _, _ = pipeline
+    first = ai.search.keyword
+    other = HybridSearch(settings, ai.store, provider, keyword=first)
+    assert other.keyword is first
+    request = SearchRequest(query="supplier risk", ticker="AAPL", fiscal_year=2026, retrieval_mode="keyword")
+    assert [e.chunk_id for e in ai.search.search(request).evidence] == [e.chunk_id for e in other.search(request).evidence]
+
+
 def test_partial_indexing_failure_and_retry(pipeline, monkeypatch):
     ai, factory, _, provider, _, first, chunks = pipeline
     path = IngestionService.paths(chunks[0]["company_cik"], chunks[0]["accession_number"])[2]

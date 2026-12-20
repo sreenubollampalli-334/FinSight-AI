@@ -1,0 +1,8 @@
+{
+  "corpus_records": 36,
+  "repetitions": 20,
+  "cold_median_ms": 28.072,
+  "shared_median_ms": 20.405,
+  "ranking_identical": true,
+  "measurement_scope": "isolated synthetic corpus, sequential keyword queries"
+}

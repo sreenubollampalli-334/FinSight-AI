@@ -1,0 +1,1859 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-20T06:07:52.968752+00:00",
+  "git_revision": "1796afd5e6ef9942b09bc6ac3c3899287996a070",
+  "mode": "live",
+  "model": "openai/gpt-oss-120b",
+  "embedding": "models/gemini-embedding-001",
+  "retrieval": {
+    "top_k": 6,
+    "candidate_k": 20,
+    "rrf_k": 60
+  },
+  "limits": {
+    "model_calls": 4,
+    "embedding_requests": 12,
+    "actual_model_calls": 4,
+    "actual_embedding_requests": 8
+  },
+  "summary": {
+    "eligible": 16,
+    "executed": 16,
+    "outcomes": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 84,
+      "unexecuted": 0,
+      "provider_blocked": 1,
+      "review_required": 1
+    },
+    "task_success": 1.0,
+    "coverage": 1.0,
+    "routing_accuracy": 1.0,
+    "financial_expected": 16,
+    "financial_correct": 16,
+    "financial_accuracy": 1.0,
+    "citation_validity": 1.0,
+    "claim_evidence_coverage": 1.0,
+    "labeled_claim_support": null,
+    "unsupported_rejection": null,
+    "partial_rate": 0.0,
+    "failure_rate": 0.0625,
+    "latency_ms": {
+      "mean": 1678.8,
+      "median": 422.0
+    },
+    "statistics_mean": {
+      "model_call_count": 0.375,
+      "llm_call_count": 0.25,
+      "embedding_call_count": 0.125,
+      "tool_call_count": 0.875,
+      "retrieval_count": 0.125,
+      "retry_count": 0
+    },
+    "retrieval": {
+      "semantic": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "keyword": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 0.8333
+      },
+      "hybrid": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 0.8333
+      }
+    },
+    "baseline_comparison": {
+      "sample_size": 10,
+      "single_success": 1.0,
+      "multi_success": 1.0,
+      "single_median_ms": 110.0,
+      "multi_median_ms": 406.0
+    }
+  },
+  "cases": [
+    {
+      "id": "FSA-001",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "revenue",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "478834000000",
+          "actual": "478834000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 437
+      },
+      "errors": [],
+      "duration_ms": 438.0
+    },
+    {
+      "id": "FSA-002",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "net_income",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "132175000000",
+          "actual": "132175000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 687
+      },
+      "errors": [],
+      "duration_ms": 687.0
+    },
+    {
+      "id": "FSA-003",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "gross_profit",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "233602000000",
+          "actual": "233602000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 577
+      },
+      "errors": [],
+      "duration_ms": 578.0
+    },
+    {
+      "id": "FSA-004",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "operating_income",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "158063000000",
+          "actual": "158063000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 704
+      },
+      "errors": [],
+      "duration_ms": 704.0
+    },
+    {
+      "id": "FSA-005",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "total_assets",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "404548000000",
+          "actual": "404548000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 405
+      },
+      "errors": [],
+      "duration_ms": 406.0
+    },
+    {
+      "id": "FSA-006",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-007",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-008",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-009",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-010",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-011",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "revenue",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "331839000000",
+          "actual": "331839000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 406
+      },
+      "errors": [],
+      "duration_ms": 406.0
+    },
+    {
+      "id": "FSA-012",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "net_income",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "133749000000",
+          "actual": "133749000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 297
+      },
+      "errors": [],
+      "duration_ms": 297.0
+    },
+    {
+      "id": "FSA-013",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "gross_profit",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "225465000000",
+          "actual": "225465000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 311
+      },
+      "errors": [],
+      "duration_ms": 312.0
+    },
+    {
+      "id": "FSA-014",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "operating_income",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "155237000000",
+          "actual": "155237000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 282
+      },
+      "errors": [],
+      "duration_ms": 282.0
+    },
+    {
+      "id": "FSA-015",
+      "category": "financial_metric",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "total_assets",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "758376000000",
+          "actual": "758376000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 1,
+        "valid_citations": 1,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 265
+      },
+      "errors": [],
+      "duration_ms": 281.0
+    },
+    {
+      "id": "FSA-016",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-017",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-018",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-019",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-020",
+      "category": "financial_metric",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-021",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-022",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-023",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-024",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-025",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-026",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-027",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-028",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-029",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-030",
+      "category": "financial_calculation",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "net_profit_margin",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "27.60351186423687540984976004",
+          "actual": "27.603511864236875409849760042102273439229461567057",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 2,
+        "valid_citations": 2,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 233
+      },
+      "errors": [],
+      "duration_ms": 234.0
+    },
+    {
+      "id": "FSA-031",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-032",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-033",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-034",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-035",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-036",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-037",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-038",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-039",
+      "category": "financial_calculation",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-040",
+      "category": "financial_calculation",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "net_profit_margin",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "40.30538905915217921944075290",
+          "actual": "40.305389059152179219440752895229313010224837948523",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 2,
+        "valid_citations": 2,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 282
+      },
+      "errors": [],
+      "duration_ms": 282.0
+    },
+    {
+      "id": "FSA-041",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-042",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-043",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-044",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-045",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-046",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-047",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-048",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-049",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-050",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-051",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-052",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-053",
+      "category": "qualitative",
+      "outcome": "review_required",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [],
+      "citations": {
+        "citation_count": 2,
+        "valid_citations": 2,
+        "claim_count": 5,
+        "covered_claims": 5,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 3,
+        "llm_call_count": 2,
+        "embedding_call_count": 1,
+        "tool_call_count": 0,
+        "retrieval_count": 1,
+        "evidence_count": 6,
+        "retry_count": 0,
+        "supported_claim_count": 5,
+        "rejected_claim_count": 0,
+        "duration_ms": 12625
+      },
+      "errors": [],
+      "duration_ms": 12625.0
+    },
+    {
+      "id": "FSA-054",
+      "category": "qualitative",
+      "outcome": "provider_blocked",
+      "report_status": "failed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": false,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [],
+      "citations": {
+        "citation_count": 0,
+        "valid_citations": 0,
+        "claim_count": 0,
+        "covered_claims": 0,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 3,
+        "llm_call_count": 2,
+        "embedding_call_count": 1,
+        "tool_call_count": 0,
+        "retrieval_count": 1,
+        "evidence_count": 2,
+        "retry_count": 0,
+        "supported_claim_count": 0,
+        "rejected_claim_count": 4,
+        "duration_ms": 7295
+      },
+      "errors": [
+        "GROQ_RATE_LIMIT"
+      ],
+      "duration_ms": 7296.0
+    },
+    {
+      "id": "FSA-055",
+      "category": "qualitative",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-056",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-057",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-058",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-059",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-060",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-061",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-062",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-063",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-064",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-065",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-066",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-067",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-068",
+      "category": "comparison",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-069",
+      "category": "comparison",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "revenue",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "478834000000",
+          "actual": "478834000000",
+          "correct": true
+        },
+        {
+          "metric": "revenue",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "331839000000",
+          "actual": "331839000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 2,
+        "valid_citations": 2,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 1391
+      },
+      "errors": [],
+      "duration_ms": 1391.0
+    },
+    {
+      "id": "FSA-070",
+      "category": "comparison",
+      "outcome": "passed",
+      "report_status": "completed",
+      "checks": {
+        "routing": true,
+        "company": true,
+        "status": true,
+        "financial": true,
+        "metrics": true,
+        "citation_validity": true,
+        "citation_coverage": true,
+        "qualitative_support": true
+      },
+      "financial": [
+        {
+          "metric": "free_cash_flow",
+          "ticker": "AAPL",
+          "year": 2026,
+          "expected": "136056000000",
+          "actual": "136056000000",
+          "correct": true
+        },
+        {
+          "metric": "free_cash_flow",
+          "ticker": "MSFT",
+          "year": 2026,
+          "expected": "66987000000",
+          "actual": "66987000000",
+          "correct": true
+        }
+      ],
+      "citations": {
+        "citation_count": 4,
+        "valid_citations": 4,
+        "claim_count": 1,
+        "covered_claims": 1,
+        "human_labeled_claims": 0,
+        "supported_labeled_claims": 0,
+        "rejection_expected": false,
+        "rejection_correct": false
+      },
+      "statistics": {
+        "model_call_count": 0,
+        "llm_call_count": 0,
+        "embedding_call_count": 0,
+        "tool_call_count": 1,
+        "retrieval_count": 0,
+        "evidence_count": 0,
+        "retry_count": 0,
+        "supported_claim_count": 1,
+        "rejected_claim_count": 0,
+        "duration_ms": 640
+      },
+      "errors": [],
+      "duration_ms": 641.0
+    },
+    {
+      "id": "FSA-071",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-072",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-073",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-074",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-075",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-076",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-077",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-078",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-079",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-080",
+      "category": "historical_trend",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-081",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-082",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-083",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-084",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-085",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-086",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-087",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-088",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-089",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-090",
+      "category": "follow_up",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-091",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-092",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-093",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-094",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-095",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-096",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-097",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-098",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-099",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    },
+    {
+      "id": "FSA-100",
+      "category": "robustness",
+      "outcome": "skipped",
+      "errors": [
+        "MODE_OR_CATEGORY"
+      ]
+    }
+  ],
+  "retrieval_cases": [
+    {
+      "id": "SEC-R1",
+      "mode": "semantic",
+      "ticker": "AAPL",
+      "query": "supplier concentration and geopolitical supply chain disruption",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "isolated": true,
+      "duration_ms": 2188.0,
+      "retrieved_ids": [
+        "8cbec0394f52e2f977d422fa6c880a87621cdfa6965b1cc878a8c42b7ba94d6f",
+        "a2e992ed574ffe9aa5c78fe6dd258f6f4c72d9ad871fc54f0058b0916f2f692e",
+        "960f024cf80cb07d0bd965d698fe1709fcead5b109eb3135ab2d3c6bdce9b48d",
+        "55f571c034f98298df60dcd25256c6c9b26d01eec3658f7e377f317537e6a4f6",
+        "46234854561f6c6816be33655976c13fad9f44ff8740d67a1908ff90aa0bb703"
+      ]
+    },
+    {
+      "id": "SEC-R1",
+      "mode": "keyword",
+      "ticker": "AAPL",
+      "query": "supplier concentration and geopolitical supply chain disruption",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 0.5
+      },
+      "isolated": true,
+      "duration_ms": 15.0,
+      "retrieved_ids": [
+        "960f024cf80cb07d0bd965d698fe1709fcead5b109eb3135ab2d3c6bdce9b48d",
+        "55f571c034f98298df60dcd25256c6c9b26d01eec3658f7e377f317537e6a4f6",
+        "a2e992ed574ffe9aa5c78fe6dd258f6f4c72d9ad871fc54f0058b0916f2f692e",
+        "8cbec0394f52e2f977d422fa6c880a87621cdfa6965b1cc878a8c42b7ba94d6f",
+        "0e6a9a3937aa144e24c628a94f78ed3c29437db2d93e10e1ef14431de053098d"
+      ]
+    },
+    {
+      "id": "SEC-R1",
+      "mode": "hybrid",
+      "ticker": "AAPL",
+      "query": "supplier concentration and geopolitical supply chain disruption",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 0.5
+      },
+      "isolated": true,
+      "duration_ms": 922.0,
+      "retrieved_ids": [
+        "960f024cf80cb07d0bd965d698fe1709fcead5b109eb3135ab2d3c6bdce9b48d",
+        "8cbec0394f52e2f977d422fa6c880a87621cdfa6965b1cc878a8c42b7ba94d6f",
+        "a2e992ed574ffe9aa5c78fe6dd258f6f4c72d9ad871fc54f0058b0916f2f692e",
+        "55f571c034f98298df60dcd25256c6c9b26d01eec3658f7e377f317537e6a4f6",
+        "0e6a9a3937aa144e24c628a94f78ed3c29437db2d93e10e1ef14431de053098d"
+      ]
+    },
+    {
+      "id": "SEC-R2",
+      "mode": "semantic",
+      "ticker": "AAPL",
+      "query": "cybersecurity attacks and operational disruption",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "isolated": true,
+      "duration_ms": 719.0,
+      "retrieved_ids": [
+        "22abdd6b607bb6f2b29b9aa1f2f1824bea5dd9f7559d3cff35265e2416cb92e4",
+        "71f68b343d3bc2619c36385a19933d82142f09733a7c50f88be0870da7544fe1",
+        "46234854561f6c6816be33655976c13fad9f44ff8740d67a1908ff90aa0bb703",
+        "925835bc4d190610aaee17b94c0126852389f1c424eb45d3022f432947c37fc1",
+        "56a9f8915eed841255cb3ec9160076214357d02377d0e39710a6ce5d8220e200"
+      ]
+    },
+    {
+      "id": "SEC-R2",
+      "mode": "keyword",
+      "ticker": "AAPL",
+      "query": "cybersecurity attacks and operational disruption",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "isolated": true,
+      "duration_ms": 16.0,
+      "retrieved_ids": [
+        "55f571c034f98298df60dcd25256c6c9b26d01eec3658f7e377f317537e6a4f6",
+        "22abdd6b607bb6f2b29b9aa1f2f1824bea5dd9f7559d3cff35265e2416cb92e4",
+        "71f68b343d3bc2619c36385a19933d82142f09733a7c50f88be0870da7544fe1",
+        "46234854561f6c6816be33655976c13fad9f44ff8740d67a1908ff90aa0bb703",
+        "925835bc4d190610aaee17b94c0126852389f1c424eb45d3022f432947c37fc1"
+      ]
+    },
+    {
+      "id": "SEC-R2",
+      "mode": "hybrid",
+      "ticker": "AAPL",
+      "query": "cybersecurity attacks and operational disruption",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "isolated": true,
+      "duration_ms": 718.0,
+      "retrieved_ids": [
+        "22abdd6b607bb6f2b29b9aa1f2f1824bea5dd9f7559d3cff35265e2416cb92e4",
+        "71f68b343d3bc2619c36385a19933d82142f09733a7c50f88be0870da7544fe1",
+        "55f571c034f98298df60dcd25256c6c9b26d01eec3658f7e377f317537e6a4f6",
+        "46234854561f6c6816be33655976c13fad9f44ff8740d67a1908ff90aa0bb703",
+        "925835bc4d190610aaee17b94c0126852389f1c424eb45d3022f432947c37fc1"
+      ]
+    },
+    {
+      "id": "SEC-R3",
+      "mode": "semantic",
+      "ticker": "AAPL",
+      "query": "foreign exchange rates and gross margin exposure",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "isolated": true,
+      "duration_ms": 688.0,
+      "retrieved_ids": [
+        "000426869fe8e6ac66f3653a1fb02fd23a5768af1accf32c96fbfc1485bbc119",
+        "8cbec0394f52e2f977d422fa6c880a87621cdfa6965b1cc878a8c42b7ba94d6f",
+        "960f024cf80cb07d0bd965d698fe1709fcead5b109eb3135ab2d3c6bdce9b48d",
+        "a8a99bf135f39f19eb4e72a9b0209ca44931163d52137d4478411569a7b2c907",
+        "51bc24da27730ec84d2b1f38649d02b5001f5e0ecdd70f8c35c13d5039f3f3c0"
+      ]
+    },
+    {
+      "id": "SEC-R3",
+      "mode": "keyword",
+      "ticker": "AAPL",
+      "query": "foreign exchange rates and gross margin exposure",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "isolated": true,
+      "duration_ms": 16.0,
+      "retrieved_ids": [
+        "000426869fe8e6ac66f3653a1fb02fd23a5768af1accf32c96fbfc1485bbc119",
+        "a8a99bf135f39f19eb4e72a9b0209ca44931163d52137d4478411569a7b2c907",
+        "de7e13a1f0cc51a92bb1ab3dc2c5eaad561c7aee72ddc0440f573e6410f17a69",
+        "0cfa0202d5b2d5f471404c64350071b75a9a1704c62ddc687a5c6da30ff57ace",
+        "46234854561f6c6816be33655976c13fad9f44ff8740d67a1908ff90aa0bb703"
+      ]
+    },
+    {
+      "id": "SEC-R3",
+      "mode": "hybrid",
+      "ticker": "AAPL",
+      "query": "foreign exchange rates and gross margin exposure",
+      "judgments": "partial positives only",
+      "scores": {
+        "known_positive_hit": 1,
+        "known_positive_mrr": 1.0
+      },
+      "isolated": true,
+      "duration_ms": 1093.0,
+      "retrieved_ids": [
+        "000426869fe8e6ac66f3653a1fb02fd23a5768af1accf32c96fbfc1485bbc119",
+        "a8a99bf135f39f19eb4e72a9b0209ca44931163d52137d4478411569a7b2c907",
+        "de7e13a1f0cc51a92bb1ab3dc2c5eaad561c7aee72ddc0440f573e6410f17a69",
+        "51bc24da27730ec84d2b1f38649d02b5001f5e0ecdd70f8c35c13d5039f3f3c0",
+        "960f024cf80cb07d0bd965d698fe1709fcead5b109eb3135ab2d3c6bdce9b48d"
+      ]
+    }
+  ],
+  "baseline_cases": [
+    {
+      "id": "FSA-001",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 125.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-002",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 110.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-003",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 109.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-004",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 78.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-005",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 110.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-011",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 109.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-012",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 109.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-013",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 110.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-014",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 125.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    },
+    {
+      "id": "FSA-015",
+      "pipeline": "single_agent",
+      "passed": true,
+      "duration_ms": 406.0,
+      "category": "financial_metric",
+      "model_calls": 0,
+      "embedding_calls": 0,
+      "financial_tool_calls": 0,
+      "citation_count": 0,
+      "financial_source_count": 1
+    }
+  ],
+  "limitations": [
+    "Synthetic fixtures measure orchestration and numeric handling, not LLM quality.",
+    "Live qualitative quality is marked review_required unless independently judged.",
+    "Numeric absolute tolerance 1e-8 in the stated unit. Latency reflects local sequential execution."
+  ]
+}

@@ -1,15 +1,5 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
-type Theme = "dark" | "light";
-const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
-  theme: "dark",
-  toggle: () => {},
-});
+import { useEffect, useState, type ReactNode } from "react";
+import {ThemeContext, type Theme} from "./theme-state";
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() =>
     localStorage.getItem("finsight-theme") === "light" ? "light" : "dark",
@@ -28,7 +18,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-export function useTheme() {
-  return useContext(ThemeContext);
 }

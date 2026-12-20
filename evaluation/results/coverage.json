@@ -1,0 +1,199 @@
+{
+  "timestamp": "2026-12-20T06:08:59.450149+00:00",
+  "company_coverage": [
+    {
+      "ticker": "AAPL",
+      "supported": true,
+      "snapshot_date": "2026-12-19",
+      "ingested_filings": [
+        {
+          "accession": "0000320193-26-000026",
+          "year": 2026,
+          "status": "completed"
+        }
+      ],
+      "indexed_chunks": 168,
+      "financial_years": [
+        {
+          "year": 2025,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        },
+        {
+          "year": 2026,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        }
+      ],
+      "cached_annual_filings": 12,
+      "cached_quarterly_filings": 33
+    },
+    {
+      "ticker": "MSFT",
+      "supported": true,
+      "snapshot_date": "2026-12-19",
+      "ingested_filings": [
+        {
+          "accession": "0001193125-26-323660",
+          "year": 2026,
+          "status": "completed"
+        }
+      ],
+      "indexed_chunks": 245,
+      "financial_years": [
+        {
+          "year": 2025,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        },
+        {
+          "year": 2026,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        }
+      ],
+      "cached_annual_filings": 6,
+      "cached_quarterly_filings": 18
+    },
+    {
+      "ticker": "NVDA",
+      "supported": true,
+      "snapshot_date": "2026-12-19",
+      "ingested_filings": [],
+      "indexed_chunks": 0,
+      "financial_years": [
+        {
+          "year": 2025,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        },
+        {
+          "year": 2026,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        }
+      ],
+      "cached_annual_filings": 6,
+      "cached_quarterly_filings": 18
+    },
+    {
+      "ticker": "AMZN",
+      "supported": true,
+      "snapshot_date": "2026-12-19",
+      "ingested_filings": [],
+      "indexed_chunks": 0,
+      "financial_years": [
+        {
+          "year": 2025,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        },
+        {
+          "year": 2026,
+          "metrics": {
+            "revenue": "insufficient_data",
+            "net_income": "insufficient_data",
+            "total_assets": "insufficient_data"
+          }
+        }
+      ],
+      "cached_annual_filings": 6,
+      "cached_quarterly_filings": 18
+    },
+    {
+      "ticker": "GOOGL",
+      "supported": true,
+      "snapshot_date": "2026-12-19",
+      "ingested_filings": [],
+      "indexed_chunks": 0,
+      "financial_years": [
+        {
+          "year": 2025,
+          "metrics": {
+            "revenue": "completed",
+            "net_income": "completed",
+            "total_assets": "completed"
+          }
+        },
+        {
+          "year": 2026,
+          "metrics": {
+            "revenue": "insufficient_data",
+            "net_income": "insufficient_data",
+            "total_assets": "insufficient_data"
+          }
+        }
+      ],
+      "cached_annual_filings": 3,
+      "cached_quarterly_filings": 9
+    }
+  ],
+  "index": {
+    "collection_name": "finsight-financial-v1",
+    "embedding_provider": "google",
+    "embedding_model": "models/gemini-embedding-001",
+    "embedding_dimension": 3072,
+    "total_indexed_chunks": 413,
+    "indexed_companies": [
+      "AAPL",
+      "MSFT"
+    ],
+    "indexed_filings": [
+      "0000320193-26-000026",
+      "0001193125-26-323660"
+    ]
+  },
+  "unique_vector_ids": true,
+  "metadata_valid": true,
+  "database": {
+    "migration": "0003_research_auth",
+    "foreign_keys": 12,
+    "research_events_unique": [
+      [
+        "research_id",
+        "sequence"
+      ]
+    ],
+    "saved_reports_unique": [
+      [
+        "user_id",
+        "report_id"
+      ]
+    ],
+    "feedback_indexes": [
+      [
+        "research_id"
+      ],
+      [
+        "user_id",
+        "created_at"
+      ]
+    ],
+    "refresh_token_unique": [
+      [
+        "token_hash"
+      ]
+    ]
+  }
+}

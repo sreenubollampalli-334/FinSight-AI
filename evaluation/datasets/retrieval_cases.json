@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "judgment_scope": "Partial manual positive labels; no negatives or exhaustive pool. Report known-positive hit and reciprocal rank; do not infer precision/recall/nDCG.",
+  "cases": [
+    {
+      "id": "SEC-R1",
+      "query": "supplier concentration and geopolitical supply chain disruption",
+      "ticker": "AAPL",
+      "fiscal_year": 2026,
+      "form_type": "10-K",
+      "section": "Risk factors",
+      "accession_number": "0000320193-26-000026",
+      "relevant": [
+        "8cbec0394f52e2f977d422fa6c880a87621cdfa6965b1cc878a8c42b7ba94d6f",
+        "55f571c034f98298df60dcd25256c6c9b26d01eec3658f7e377f317537e6a4f6"
+      ],
+      "rationale": "Passages explicitly address concentrated critical-component sources and supply disruption."
+    },
+    {
+      "id": "SEC-R2",
+      "query": "cybersecurity attacks and operational disruption",
+      "ticker": "AAPL",
+      "fiscal_year": 2026,
+      "form_type": "10-K",
+      "section": "Risk factors",
+      "accession_number": "0000320193-26-000026",
+      "relevant": [
+        "55f571c034f98298df60dcd25256c6c9b26d01eec3658f7e377f317537e6a4f6",
+        "22abdd6b607bb6f2b29b9aa1f2f1824bea5dd9f7559d3cff35265e2416cb92e4"
+      ],
+      "rationale": "Passages identify ransomware, cybersecurity incidents and manufacturing or enterprise-system disruption."
+    },
+    {
+      "id": "SEC-R3",
+      "query": "foreign exchange rates and gross margin exposure",
+      "ticker": "AAPL",
+      "fiscal_year": 2026,
+      "form_type": "10-K",
+      "section": "Risk factors",
+      "accession_number": "0000320193-26-000026",
+      "relevant": [
+        "000426869fe8e6ac66f3653a1fb02fd23a5768af1accf32c96fbfc1485bbc119",
+        "de7e13a1f0cc51a92bb1ab3dc2c5eaad561c7aee72ddc0440f573e6410f17a69"
+      ],
+      "rationale": "Passages describe currency exposure and fluctuations in exchange rates."
+    }
+  ]
+}
+

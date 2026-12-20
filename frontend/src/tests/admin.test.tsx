@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { AuthContext } from "../context/AuthContext";
+import { AuthContext } from "../context/auth-state";
 import { AdminPage } from "../pages/SettingsAdmin";
 import { endpoints } from "../api/endpoints";
 import type { Session } from "../types";

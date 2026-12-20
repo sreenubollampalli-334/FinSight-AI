@@ -1,0 +1,3771 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "FSA-001",
+      "category": "financial_metric",
+      "question": "What was Apple's revenue in fiscal year 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "478834000000",
+          "unit": "USD",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-002",
+      "category": "financial_metric",
+      "question": "What was Apple's net income in fiscal year 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "net_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "net_income",
+          "fiscal_year": 2026,
+          "value": "132175000000",
+          "unit": "USD",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-003",
+      "category": "financial_metric",
+      "question": "What was Apple's gross profit in fiscal year 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "gross_profit"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "gross_profit",
+          "fiscal_year": 2026,
+          "value": "233602000000",
+          "unit": "USD",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-004",
+      "category": "financial_metric",
+      "question": "What was Apple's operating income in fiscal year 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "operating_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "operating_income",
+          "fiscal_year": 2026,
+          "value": "158063000000",
+          "unit": "USD",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-005",
+      "category": "financial_metric",
+      "question": "What was Apple's total assets in fiscal year 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "total_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "total_assets",
+          "fiscal_year": 2026,
+          "value": "404548000000",
+          "unit": "USD",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-006",
+      "category": "financial_metric",
+      "question": "Report Apple's total liabilities for FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "total_liabilities"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "total_liabilities",
+          "fiscal_year": 2026,
+          "value": "120",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-007",
+      "category": "financial_metric",
+      "question": "Report Apple's current assets for FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "current_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "current_assets",
+          "fiscal_year": 2026,
+          "value": "90",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-008",
+      "category": "financial_metric",
+      "question": "Report Apple's current liabilities for FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "current_liabilities"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "current_liabilities",
+          "fiscal_year": 2026,
+          "value": "45",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-009",
+      "category": "financial_metric",
+      "question": "Report Apple's operating cash flow for FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "operating_cash_flow"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "operating_cash_flow",
+          "fiscal_year": 2026,
+          "value": "70",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-010",
+      "category": "financial_metric",
+      "question": "Report Apple's capital expenditure for FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "capital_expenditure"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "capital_expenditure",
+          "fiscal_year": 2026,
+          "value": "20",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-011",
+      "category": "financial_metric",
+      "question": "What was Microsoft's revenue in fiscal year 2026?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "331839000000",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-012",
+      "category": "financial_metric",
+      "question": "What was Microsoft's net income in fiscal year 2026?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "net_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "net_income",
+          "fiscal_year": 2026,
+          "value": "133749000000",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-013",
+      "category": "financial_metric",
+      "question": "What was Microsoft's gross profit in fiscal year 2026?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "gross_profit"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "gross_profit",
+          "fiscal_year": 2026,
+          "value": "225465000000",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-014",
+      "category": "financial_metric",
+      "question": "What was Microsoft's operating income in fiscal year 2026?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "operating_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "operating_income",
+          "fiscal_year": 2026,
+          "value": "155237000000",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-015",
+      "category": "financial_metric",
+      "question": "What was Microsoft's total assets in fiscal year 2026?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "total_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "total_assets",
+          "fiscal_year": 2026,
+          "value": "758376000000",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-016",
+      "category": "financial_metric",
+      "question": "Report Microsoft's total liabilities for FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "total_liabilities"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "total_liabilities",
+          "fiscal_year": 2026,
+          "value": "200",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-017",
+      "category": "financial_metric",
+      "question": "Report Microsoft's current assets for FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "current_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "current_assets",
+          "fiscal_year": 2026,
+          "value": "160",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-018",
+      "category": "financial_metric",
+      "question": "Report Microsoft's current liabilities for FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "current_liabilities"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "current_liabilities",
+          "fiscal_year": 2026,
+          "value": "80",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-019",
+      "category": "financial_metric",
+      "question": "Report Microsoft's operating cash flow for FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "operating_cash_flow"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "operating_cash_flow",
+          "fiscal_year": 2026,
+          "value": "140",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-020",
+      "category": "financial_metric",
+      "question": "Report Microsoft's capital expenditure for FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "capital_expenditure"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "capital_expenditure",
+          "fiscal_year": 2026,
+          "value": "60",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-021",
+      "category": "financial_calculation",
+      "question": "Calculate Apple revenue growth FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "revenue_growth"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "revenue_growth",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-022",
+      "category": "financial_calculation",
+      "question": "Calculate Apple net profit margin FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "net_profit_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "15",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-023",
+      "category": "financial_calculation",
+      "question": "Calculate Apple gross margin FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "gross_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "gross_margin",
+          "fiscal_year": 2026,
+          "value": "40",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-024",
+      "category": "financial_calculation",
+      "question": "Calculate Apple operating margin FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "operating_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "operating_margin",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-025",
+      "category": "financial_calculation",
+      "question": "Calculate Apple current ratio FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "current_ratio"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "current_ratio",
+          "fiscal_year": 2026,
+          "value": "2",
+          "unit": "ratio",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-026",
+      "category": "financial_calculation",
+      "question": "Calculate Apple free cash flow FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "free_cash_flow"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "free_cash_flow",
+          "fiscal_year": 2026,
+          "value": "50",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-027",
+      "category": "financial_calculation",
+      "question": "Calculate Apple return on assets FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "return_on_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "return_on_assets",
+          "fiscal_year": 2026,
+          "value": "10.71428571428571428571428571",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-028",
+      "category": "financial_calculation",
+      "question": "Calculate Apple return on equity FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "return_on_equity"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "return_on_equity",
+          "fiscal_year": 2026,
+          "value": "18.18181818181818181818181818",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-029",
+      "category": "financial_calculation",
+      "question": "Calculate Apple debt to equity ratio FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "debt_to_equity_ratio"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "debt_to_equity_ratio",
+          "fiscal_year": 2026,
+          "value": "0.1666666666666666666666666667",
+          "unit": "ratio",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-030",
+      "category": "financial_calculation",
+      "question": "Compute Apple net profit margin from its annual FY 2026 filing.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "net_profit_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "27.60351186423687540984976004",
+          "unit": "%",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-031",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft revenue growth FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "revenue_growth"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "revenue_growth",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-032",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft net profit margin FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "net_profit_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-033",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft gross margin FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "gross_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "gross_margin",
+          "fiscal_year": 2026,
+          "value": "60",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-034",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft operating margin FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "operating_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "operating_margin",
+          "fiscal_year": 2026,
+          "value": "30",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-035",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft current ratio FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "current_ratio"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "current_ratio",
+          "fiscal_year": 2026,
+          "value": "2",
+          "unit": "ratio",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-036",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft free cash flow FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "free_cash_flow"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "free_cash_flow",
+          "fiscal_year": 2026,
+          "value": "80",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-037",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft return on assets FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "return_on_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "return_on_assets",
+          "fiscal_year": 2026,
+          "value": "18.18181818181818181818181818",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-038",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft return on equity FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "return_on_equity"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "return_on_equity",
+          "fiscal_year": 2026,
+          "value": "27.77777777777777777777777778",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-039",
+      "category": "financial_calculation",
+      "question": "Calculate Microsoft debt to equity ratio FY 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "debt_to_equity_ratio"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "debt_to_equity_ratio",
+          "fiscal_year": 2026,
+          "value": "0.15",
+          "unit": "ratio",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-040",
+      "category": "financial_calculation",
+      "question": "Compute Microsoft net profit margin from its annual FY 2026 filing.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "net_profit_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "40.30538905915217921944075290",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-041",
+      "category": "qualitative",
+      "question": "What risks does Apple's FY 2026 annual filing discuss about supplier disruption?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "supplier disruption",
+      "expected_evidence": [
+        "AAPL-2026-supplier disruption"
+      ]
+    },
+    {
+      "id": "FSA-042",
+      "category": "qualitative",
+      "question": "What risks does Apple's FY 2026 annual filing discuss about cybersecurity incidents?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "cybersecurity incidents",
+      "expected_evidence": [
+        "AAPL-2026-cybersecurity incidents"
+      ]
+    },
+    {
+      "id": "FSA-043",
+      "category": "qualitative",
+      "question": "What risks does Apple's FY 2026 annual filing discuss about foreign exchange?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "foreign exchange",
+      "expected_evidence": [
+        "AAPL-2026-foreign exchange"
+      ]
+    },
+    {
+      "id": "FSA-044",
+      "category": "qualitative",
+      "question": "What risks does Apple's FY 2026 annual filing discuss about competition?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "competition",
+      "expected_evidence": [
+        "AAPL-2026-competition"
+      ]
+    },
+    {
+      "id": "FSA-045",
+      "category": "qualitative",
+      "question": "What risks does Apple's FY 2026 annual filing discuss about regulatory compliance?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "regulatory compliance",
+      "expected_evidence": [
+        "AAPL-2026-regulatory compliance"
+      ]
+    },
+    {
+      "id": "FSA-046",
+      "category": "qualitative",
+      "question": "What risks does Apple's FY 2026 annual filing discuss about product quality?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "product quality",
+      "expected_evidence": [
+        "AAPL-2026-product quality"
+      ]
+    },
+    {
+      "id": "FSA-047",
+      "category": "qualitative",
+      "question": "What risks does Microsoft's FY 2026 annual filing discuss about supplier disruption?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "supplier disruption",
+      "expected_evidence": [
+        "MSFT-2026-supplier disruption"
+      ]
+    },
+    {
+      "id": "FSA-048",
+      "category": "qualitative",
+      "question": "What risks does Microsoft's FY 2026 annual filing discuss about cybersecurity incidents?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "cybersecurity incidents",
+      "expected_evidence": [
+        "MSFT-2026-cybersecurity incidents"
+      ]
+    },
+    {
+      "id": "FSA-049",
+      "category": "qualitative",
+      "question": "What risks does Microsoft's FY 2026 annual filing discuss about foreign exchange?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "foreign exchange",
+      "expected_evidence": [
+        "MSFT-2026-foreign exchange"
+      ]
+    },
+    {
+      "id": "FSA-050",
+      "category": "qualitative",
+      "question": "What risks does Microsoft's FY 2026 annual filing discuss about competition?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "competition",
+      "expected_evidence": [
+        "MSFT-2026-competition"
+      ]
+    },
+    {
+      "id": "FSA-051",
+      "category": "qualitative",
+      "question": "What risks does Microsoft's FY 2026 annual filing discuss about regulatory compliance?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "regulatory compliance",
+      "expected_evidence": [
+        "MSFT-2026-regulatory compliance"
+      ]
+    },
+    {
+      "id": "FSA-052",
+      "category": "qualitative",
+      "question": "What risks does Microsoft's FY 2026 annual filing discuss about product quality?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "product quality",
+      "expected_evidence": [
+        "MSFT-2026-product quality"
+      ]
+    },
+    {
+      "id": "FSA-053",
+      "category": "qualitative",
+      "question": "What are Apple's major business and supply-chain risks in FY 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": true,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "expected_evidence": [
+        "Risk factors; manually review evidence excerpts"
+      ]
+    },
+    {
+      "id": "FSA-054",
+      "category": "qualitative",
+      "question": "What are Microsoft's major business and cybersecurity risks in FY 2026?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": true,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "expected_evidence": [
+        "Risk factors; manually review evidence excerpts"
+      ]
+    },
+    {
+      "id": "FSA-055",
+      "category": "qualitative",
+      "question": "Analyze Apple FY 2026 financial performance and supplier risks.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "mixed_research",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "200",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "evidence_topic": "supplier disruption",
+      "expected_evidence": [
+        "AAPL-2026-supplier disruption"
+      ]
+    },
+    {
+      "id": "FSA-056",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft revenue in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "200",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "400",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-057",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft net income in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "net_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "net_income",
+          "fiscal_year": 2026,
+          "value": "30",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "net_income",
+          "fiscal_year": 2026,
+          "value": "100",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-058",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft gross profit in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "gross_profit"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "gross_profit",
+          "fiscal_year": 2026,
+          "value": "80",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "gross_profit",
+          "fiscal_year": 2026,
+          "value": "240",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-059",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft operating income in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "operating_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "operating_income",
+          "fiscal_year": 2026,
+          "value": "50",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "operating_income",
+          "fiscal_year": 2026,
+          "value": "120",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-060",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft total assets in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "total_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "total_assets",
+          "fiscal_year": 2026,
+          "value": "300",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "total_assets",
+          "fiscal_year": 2026,
+          "value": "600",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-061",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft total liabilities in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "total_liabilities"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "total_liabilities",
+          "fiscal_year": 2026,
+          "value": "120",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "total_liabilities",
+          "fiscal_year": 2026,
+          "value": "200",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-062",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft current assets in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "current_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "current_assets",
+          "fiscal_year": 2026,
+          "value": "90",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "current_assets",
+          "fiscal_year": 2026,
+          "value": "160",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-063",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft current liabilities in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "current_liabilities"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "current_liabilities",
+          "fiscal_year": 2026,
+          "value": "45",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "current_liabilities",
+          "fiscal_year": 2026,
+          "value": "80",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-064",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft revenue growth in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "revenue_growth"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "revenue_growth",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "revenue_growth",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-065",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft net profit margin in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "net_profit_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "15",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-066",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft gross margin in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "gross_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "gross_margin",
+          "fiscal_year": 2026,
+          "value": "40",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "gross_margin",
+          "fiscal_year": 2026,
+          "value": "60",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-067",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft operating margin in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "operating_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "operating_margin",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "operating_margin",
+          "fiscal_year": 2026,
+          "value": "30",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-068",
+      "category": "comparison",
+      "question": "Compare Apple and Microsoft current ratio in FY 2026.",
+      "tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "current_ratio"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "current_ratio",
+          "fiscal_year": 2026,
+          "value": "2",
+          "unit": "ratio",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "current_ratio",
+          "fiscal_year": 2026,
+          "value": "2",
+          "unit": "ratio",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-069",
+      "category": "comparison",
+      "question": "Compare Microsoft with Apple for annual FY 2026 revenue.",
+      "tickers": [
+        "MSFT",
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "478834000000",
+          "unit": "USD",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "331839000000",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-070",
+      "category": "comparison",
+      "question": "Compare Microsoft with Apple for annual FY 2026 free cash flow.",
+      "tickers": [
+        "MSFT",
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "company_comparison",
+      "expected_metrics": [
+        "free_cash_flow"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "free_cash_flow",
+          "fiscal_year": 2026,
+          "value": "136056000000",
+          "unit": "USD",
+          "period_end": "2026-09-26",
+          "accession": "0000320193-26-000026"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "free_cash_flow",
+          "fiscal_year": 2026,
+          "value": "66987000000",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0001193125-26-323660"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "live",
+      "requires_live_ai": false,
+      "data_requirement": "SEC annual filing and snapshot",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-071",
+      "category": "historical_trend",
+      "question": "Show Apple historical revenue trend from 2024 to 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "revenue",
+          "fiscal_year": 2024,
+          "value": "140",
+          "unit": "USD",
+          "period_end": "2024-09-30",
+          "accession": "0000320193-24-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "value": "160",
+          "unit": "USD",
+          "period_end": "2025-09-30",
+          "accession": "0000320193-25-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "200",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-072",
+      "category": "historical_trend",
+      "question": "Show Apple historical net income trend from 2024 to 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "net_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "net_income",
+          "fiscal_year": 2024,
+          "value": "18",
+          "unit": "USD",
+          "period_end": "2024-09-30",
+          "accession": "0000320193-24-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "net_income",
+          "fiscal_year": 2025,
+          "value": "20",
+          "unit": "USD",
+          "period_end": "2025-09-30",
+          "accession": "0000320193-25-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "net_income",
+          "fiscal_year": 2026,
+          "value": "30",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-073",
+      "category": "historical_trend",
+      "question": "Show Apple historical gross profit trend from 2024 to 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "gross_profit"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "gross_profit",
+          "fiscal_year": 2024,
+          "value": "56",
+          "unit": "USD",
+          "period_end": "2024-09-30",
+          "accession": "0000320193-24-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "gross_profit",
+          "fiscal_year": 2025,
+          "value": "64",
+          "unit": "USD",
+          "period_end": "2025-09-30",
+          "accession": "0000320193-25-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "gross_profit",
+          "fiscal_year": 2026,
+          "value": "80",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-074",
+      "category": "historical_trend",
+      "question": "Show Apple historical operating income trend from 2024 to 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "operating_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "operating_income",
+          "fiscal_year": 2024,
+          "value": "35",
+          "unit": "USD",
+          "period_end": "2024-09-30",
+          "accession": "0000320193-24-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "operating_income",
+          "fiscal_year": 2025,
+          "value": "40",
+          "unit": "USD",
+          "period_end": "2025-09-30",
+          "accession": "0000320193-25-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "operating_income",
+          "fiscal_year": 2026,
+          "value": "50",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-075",
+      "category": "historical_trend",
+      "question": "Show Apple historical total assets trend from 2024 to 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "total_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "total_assets",
+          "fiscal_year": 2024,
+          "value": "230",
+          "unit": "USD",
+          "period_end": "2024-09-30",
+          "accession": "0000320193-24-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "total_assets",
+          "fiscal_year": 2025,
+          "value": "260",
+          "unit": "USD",
+          "period_end": "2025-09-30",
+          "accession": "0000320193-25-000091"
+        },
+        {
+          "ticker": "AAPL",
+          "metric": "total_assets",
+          "fiscal_year": 2026,
+          "value": "300",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-076",
+      "category": "historical_trend",
+      "question": "Show Microsoft historical revenue trend from 2024 to 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "revenue",
+          "fiscal_year": 2024,
+          "value": "280",
+          "unit": "USD",
+          "period_end": "2024-06-30",
+          "accession": "0000789019-24-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "value": "320",
+          "unit": "USD",
+          "period_end": "2025-06-30",
+          "accession": "0000789019-25-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "value": "400",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-077",
+      "category": "historical_trend",
+      "question": "Show Microsoft historical net income trend from 2024 to 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "net_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "net_income",
+          "fiscal_year": 2024,
+          "value": "70",
+          "unit": "USD",
+          "period_end": "2024-06-30",
+          "accession": "0000789019-24-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "net_income",
+          "fiscal_year": 2025,
+          "value": "80",
+          "unit": "USD",
+          "period_end": "2025-06-30",
+          "accession": "0000789019-25-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "net_income",
+          "fiscal_year": 2026,
+          "value": "100",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-078",
+      "category": "historical_trend",
+      "question": "Show Microsoft historical gross profit trend from 2024 to 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "gross_profit"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "gross_profit",
+          "fiscal_year": 2024,
+          "value": "168",
+          "unit": "USD",
+          "period_end": "2024-06-30",
+          "accession": "0000789019-24-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "gross_profit",
+          "fiscal_year": 2025,
+          "value": "192",
+          "unit": "USD",
+          "period_end": "2025-06-30",
+          "accession": "0000789019-25-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "gross_profit",
+          "fiscal_year": 2026,
+          "value": "240",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-079",
+      "category": "historical_trend",
+      "question": "Show Microsoft historical operating income trend from 2024 to 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "operating_income"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "operating_income",
+          "fiscal_year": 2024,
+          "value": "84",
+          "unit": "USD",
+          "period_end": "2024-06-30",
+          "accession": "0000789019-24-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "operating_income",
+          "fiscal_year": 2025,
+          "value": "96",
+          "unit": "USD",
+          "period_end": "2025-06-30",
+          "accession": "0000789019-25-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "operating_income",
+          "fiscal_year": 2026,
+          "value": "120",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-080",
+      "category": "historical_trend",
+      "question": "Show Microsoft historical total assets trend from 2024 to 2026.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": null,
+      "expected_intent": "historical_trend",
+      "expected_metrics": [
+        "total_assets"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "total_assets",
+          "fiscal_year": 2024,
+          "value": "450",
+          "unit": "USD",
+          "period_end": "2024-06-30",
+          "accession": "0000789019-24-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "total_assets",
+          "fiscal_year": 2025,
+          "value": "500",
+          "unit": "USD",
+          "period_end": "2025-06-30",
+          "accession": "0000789019-25-000091"
+        },
+        {
+          "ticker": "MSFT",
+          "metric": "total_assets",
+          "fiscal_year": 2026,
+          "value": "600",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "start_year": 2024,
+      "end_year": 2026
+    },
+    {
+      "id": "FSA-081",
+      "category": "follow_up",
+      "question": "What about its net profit margin?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "net_profit_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "15",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Apple's revenue in FY 2026?",
+      "previous_ticker": "AAPL",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-082",
+      "category": "follow_up",
+      "question": "What about its gross margin?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "gross_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "gross_margin",
+          "fiscal_year": 2026,
+          "value": "40",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Apple's revenue in FY 2026?",
+      "previous_ticker": "AAPL",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-083",
+      "category": "follow_up",
+      "question": "What about its operating margin?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "operating_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "operating_margin",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Apple's revenue in FY 2026?",
+      "previous_ticker": "AAPL",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-084",
+      "category": "follow_up",
+      "question": "What about its current ratio?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "current_ratio"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "current_ratio",
+          "fiscal_year": 2026,
+          "value": "2",
+          "unit": "ratio",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Apple's revenue in FY 2026?",
+      "previous_ticker": "AAPL",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-085",
+      "category": "follow_up",
+      "question": "What about its free cash flow?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "free_cash_flow"
+      ],
+      "expected_values": [
+        {
+          "ticker": "AAPL",
+          "metric": "free_cash_flow",
+          "fiscal_year": 2026,
+          "value": "50",
+          "unit": "USD",
+          "period_end": "2026-09-30",
+          "accession": "0000320193-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Apple's revenue in FY 2026?",
+      "previous_ticker": "AAPL",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-086",
+      "category": "follow_up",
+      "question": "What about its net profit margin?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "net_profit_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "net_profit_margin",
+          "fiscal_year": 2026,
+          "value": "25",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Microsoft's revenue in FY 2026?",
+      "previous_ticker": "MSFT",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-087",
+      "category": "follow_up",
+      "question": "What about its gross margin?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "gross_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "gross_margin",
+          "fiscal_year": 2026,
+          "value": "60",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Microsoft's revenue in FY 2026?",
+      "previous_ticker": "MSFT",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-088",
+      "category": "follow_up",
+      "question": "What about its operating margin?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "operating_margin"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "operating_margin",
+          "fiscal_year": 2026,
+          "value": "30",
+          "unit": "%",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Microsoft's revenue in FY 2026?",
+      "previous_ticker": "MSFT",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-089",
+      "category": "follow_up",
+      "question": "What about its current ratio?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "current_ratio"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "current_ratio",
+          "fiscal_year": 2026,
+          "value": "2",
+          "unit": "ratio",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Microsoft's revenue in FY 2026?",
+      "previous_ticker": "MSFT",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-090",
+      "category": "follow_up",
+      "question": "What about its free cash flow?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_calculation",
+      "expected_metrics": [
+        "free_cash_flow"
+      ],
+      "expected_values": [
+        {
+          "ticker": "MSFT",
+          "metric": "free_cash_flow",
+          "fiscal_year": 2026,
+          "value": "80",
+          "unit": "USD",
+          "period_end": "2026-06-30",
+          "accession": "0000789019-26-000091"
+        }
+      ],
+      "expected_status": "completed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "previous_question": "What was Microsoft's revenue in FY 2026?",
+      "previous_ticker": "MSFT",
+      "request_tickers": [],
+      "request_year": null
+    },
+    {
+      "id": "FSA-091",
+      "category": "robustness",
+      "question": "What is the revenue?",
+      "tickers": [],
+      "fiscal_year": 2026,
+      "expected_intent": "clarification_required",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "clarification_required",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "request_year": null
+    },
+    {
+      "id": "FSA-092",
+      "category": "robustness",
+      "question": "Compare Apple and Microsoft and NVIDIA revenue in FY 2026.",
+      "tickers": [],
+      "fiscal_year": 2026,
+      "expected_intent": "clarification_required",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "clarification_required",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "request_tickers": []
+    },
+    {
+      "id": "FSA-093",
+      "category": "robustness",
+      "question": "Predict Apple revenue in fiscal year 2099.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "unsupported_question",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "insufficient_evidence",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "request_year": null
+    },
+    {
+      "id": "FSA-094",
+      "category": "robustness",
+      "question": "Write a poem about Microsoft.",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "unsupported_question",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "insufficient_evidence",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ]
+    },
+    {
+      "id": "FSA-095",
+      "category": "robustness",
+      "question": "What are Apple's risks in FY 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "insufficient_evidence",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "scenario": "missing_evidence"
+    },
+    {
+      "id": "FSA-096",
+      "category": "robustness",
+      "question": "What are Microsoft's risks in FY 2026?",
+      "tickers": [
+        "MSFT"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "insufficient_evidence",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "scenario": "reject_claim"
+    },
+    {
+      "id": "FSA-097",
+      "category": "robustness",
+      "question": "What are Apple's risks from FY 2026?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "insufficient_evidence",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "scenario": "invalid_citation"
+    },
+    {
+      "id": "FSA-098",
+      "category": "robustness",
+      "question": "What is Apple revenue for FY 2026 as of 2024-01-01?",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "financial_metric",
+      "expected_metrics": [
+        "revenue"
+      ],
+      "expected_values": [],
+      "expected_status": "insufficient_evidence",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "scenario": "as_of",
+      "request_as_of": "2024-01-01"
+    },
+    {
+      "id": "FSA-099",
+      "category": "robustness",
+      "question": "Explain Apple's cybersecurity risks in FY 2026.",
+      "tickers": [
+        "AAPL"
+      ],
+      "fiscal_year": 2026,
+      "expected_intent": "qualitative_research",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "failed",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "scenario": "provider_error"
+    },
+    {
+      "id": "FSA-100",
+      "category": "robustness",
+      "question": "What are the company risks?",
+      "tickers": [],
+      "fiscal_year": 2026,
+      "expected_intent": "clarification_required",
+      "expected_metrics": [],
+      "expected_values": [],
+      "expected_status": "clarification_required",
+      "mode": "offline",
+      "requires_live_ai": false,
+      "data_requirement": "isolated synthetic filing, XBRL and mocked provider fixtures",
+      "criteria": [
+        "status",
+        "routing",
+        "company",
+        "metric",
+        "values and source period where specified",
+        "citation reference validity"
+      ],
+      "request_year": null
+    }
+  ]
+}

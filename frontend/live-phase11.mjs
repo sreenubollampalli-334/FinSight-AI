@@ -6,7 +6,8 @@ import path from "node:path";
 
 const base = process.env.FINSIGHT_WEB_URL || "http://localhost:5173";
 const api = process.env.FINSIGHT_API_URL || "http://localhost:8000";
-const screenshots = path.resolve("..", "docs", "phase-11-screenshots");
+const phase13 = process.env.FINSIGHT_PHASE13 === "1";
+const screenshots = path.resolve("..", "docs", phase13 ? "phase-13-screenshots" : "phase-11-screenshots");
 await mkdir(screenshots, { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
@@ -67,12 +68,15 @@ try {
   await page.goto(base + "/history");
   await page.waitForURL("**/login");
   phase = "registration and login";
-  await account(page, "Research Tester");
+  let ownerToken = await account(page, "Research Tester");
   const refresh = page.waitForResponse((r) =>
     r.url().endsWith("/api/auth/refresh"),
   );
   await page.reload();
-  assert.equal((await refresh).status(), 200);
+  const refreshed = await refresh;
+  assert.equal(refreshed.status(), 200);
+  ownerToken = (await refreshed.json()).access_token;
+  const auth = { Authorization: "Bearer " + ownerToken };
   await page.getByRole("heading", { name: "Welcome, Research" }).waitFor();
   await page.getByText("Apple revenue trend", { exact: true }).waitFor();
   await page.waitForFunction(
@@ -155,6 +159,20 @@ try {
   const firstReport = await (await firstReportResponse).json();
   assert.equal(firstReport.execution_statistics.model_call_count, 0);
   assert.equal(firstReport.status, "completed");
+  if (phase13) {
+    assert(firstReport.verified_claims.some(claim=>claim.metric==="revenue" && claim.numeric_values.some(value=>String(value.value)==="478834000000" && value.unit==="USD")));
+    const events = await (await page.request.get(api+"/api/research/"+first.research_id+"/events",{headers:auth})).json();
+    const sequences=events.events.map(event=>event.sequence);
+    assert(sequences.length>2);
+    assert.equal(new Set(sequences).size,sequences.length);
+    assert(sequences.every((seq,i)=>!i||seq>sequences[i-1]));
+    const cursor=sequences[Math.floor(sequences.length/2)];
+    const replay=await page.request.get(api+"/api/research/"+first.research_id+"/stream",{headers:{...auth,"Last-Event-ID":String(cursor)}});
+    assert.equal(replay.status(),200);
+    const replayIds=[...(await replay.text()).matchAll(/^id: (\d+)$/gm)].map(match=>Number(match[1]));
+    assert.deepEqual(replayIds,sequences.filter(seq=>seq>cursor));
+    console.log("PASS independently checked revenue and persisted SSE replay/order");
+  }
   await page.locator(".agent-supervisor,.agent-completed").first().waitFor();
   await page.screenshot({
     path: path.join(screenshots, "research-report.png"),
@@ -207,8 +225,24 @@ try {
     .first()
     .waitFor();
   console.log("PASS follow-up resolved original company and fiscal year");
+  if(phase13){
+    const explicit=await page.request.post(api+"/api/research",{headers:auth,data:{question:"What about its revenue?",conversation_id:conversation,tickers:["MSFT"],fiscal_year:2026}});
+    assert.equal(explicit.status(),202);
+    const {research_id}=await explicit.json();
+    let terminal;
+    for(let i=0;i<100;i++){
+      terminal=await (await page.request.get(api+"/api/research/"+research_id,{headers:auth})).json();
+      if(!["queued","running"].includes(terminal.status))break;
+      await page.waitForTimeout(500);
+    }
+    assert.equal(terminal.status,"completed");
+    const explicitReport=await (await page.request.get(api+"/api/reports/"+research_id,{headers:auth})).json();
+    assert.deepEqual(explicitReport.companies,["MSFT"]);
+    console.log("PASS explicit filter precedence in the real research workflow");
+  }
   phase = "comparison";
   await page.goto(base + "/compare");
+  if(phase13) await page.getByRole("checkbox",{name:"Revenue Growth",exact:true}).check();
   await page.getByRole("button", { name: "Compare companies" }).click();
   const comparison = await page.waitForResponse(
     (r) => r.url().endsWith("/api/financial/compare") && r.status() === 200,
@@ -220,6 +254,12 @@ try {
       (c) => c.first.value !== null && c.second.value !== null,
     ),
   );
+  if(phase13) {
+    for(const metric of ["revenue","revenue_growth","net_profit_margin","free_cash_flow"]){
+      assert(comparisonData.comparisons.some(c=>c.metric===metric&&c.first.value!==null&&c.second.value!==null));
+    }
+    assert(comparisonData.comparisons.some(c=>c.period_aligned===false));
+  }
   await page
     .getByRole("heading", { name: "Financial comparison and sources" })
     .waitFor();
@@ -290,6 +330,18 @@ try {
     .fill("Verified in Phase 11 browser smoke.");
   await page.getByRole("button", { name: "Submit feedback" }).click();
   await page.getByRole("button", { name: "Update feedback" }).waitFor();
+  if(phase13) {
+    await page.getByRole("button",{name:"4 stars"}).click();
+    await page.getByRole("button",{name:"Update feedback"}).click();
+    await page.waitForTimeout(300);
+    const feedback=await (await page.request.get(api+"/api/research/"+second.research_id+"/feedback",{headers:auth})).json();
+    assert.equal(feedback.rating,4);
+    const removal=await page.request.delete(api+"/api/reports/"+second.research_id+"/save",{headers:auth});
+    assert.equal(removal.status(),204);
+    await page.goto(base+"/saved-reports");
+    await page.getByText("No saved reports",{exact:false}).waitFor();
+    console.log("PASS feedback update and bookmark removal");
+  }
   console.log("PASS history, bookmark, saved reports and feedback");
   await page.goto(base + "/dashboard");
   await page.getByText("Recent research", { exact: true }).waitFor();
@@ -314,6 +366,57 @@ try {
     headers: { Authorization: "Bearer " + otherToken },
   });
   assert.equal(forbidden.status(), 403);
+  if(phase13){
+    for(const resource of ["/api/research/"+first.research_id,"/api/research/"+first.research_id+"/events","/api/research/"+first.research_id+"/stream","/api/conversations/"+conversation]){
+      const denied=await other.request.get(api+resource,{headers:{Authorization:"Bearer "+otherToken}});
+      assert.equal(denied.status(),404);
+    }
+    const invalid=await page.request.post(api+"/api/research",{headers:auth,data:{question:"",tickers:["INVALID"]}});
+    assert.equal(invalid.status(),422);
+    console.log("PASS real cross-user research, conversation and SSE isolation; invalid request");
+    const absent=await page.request.get(api+"/api/financial/AAPL/metrics?fiscal_year=1900",{headers:auth});
+    assert.equal(absent.status(),200);
+    assert((await absent.json()).metrics.every(metric=>metric.status!=="completed"));
+    const submittedCancel=await page.request.post(api+"/api/research",{headers:auth,data:{question:"Apple revenue trend from 2010 to 2026",tickers:["AAPL"],start_year:2010,end_year:2026}});
+    assert.equal(submittedCancel.status(),202);
+    const cancelId=(await submittedCancel.json()).research_id;
+    const cancellation=await page.request.post(api+"/api/research/"+cancelId+"/cancel",{headers:auth});
+    assert([200,409].includes(cancellation.status()));
+    let cancelled;
+    for(let i=0;i<100;i++){
+      cancelled=await (await page.request.get(api+"/api/research/"+cancelId,{headers:auth})).json();
+      if(!["queued","running"].includes(cancelled.status))break;
+      await page.waitForTimeout(500);
+    }
+    assert(!["queued","running"].includes(cancelled.status));
+    console.log("PASS missing-data handling; cooperative cancellation terminal status:",cancelled.status);
+    if(process.env.FINSIGHT_PHASE13_QUALITATIVE==="1"){
+      phase="limited qualitative browser workflow";
+      await page.goto(base+"/research");
+      await page.getByRole("textbox",{name:"Research question"}).fill("What are Apple's major business and supply-chain risks?");
+      const submission=page.waitForResponse(r=>r.url().endsWith("/api/research")&&r.request().method()==="POST");
+      await page.getByRole("button",{name:"Submit research"}).click();
+      const submitted=await submission;
+      assert.equal(submitted.status(),202);
+      const id=(await submitted.json()).research_id;
+      let job;
+      for(let i=0;i<140;i++){
+        job=await (await page.request.get(api+"/api/research/"+id,{headers:auth})).json();
+        if(!["queued","running"].includes(job.status))break;
+        await page.waitForTimeout(500);
+      }
+      assert(!["queued","running"].includes(job.status));
+      if(job.report_available){
+        const quality=await (await page.request.get(api+"/api/reports/"+id,{headers:auth})).json();
+        console.log("LIVE qualitative outcome",quality.status,"citations",quality.citations.length,"operational counts",quality.execution_statistics);
+        if(quality.status==="completed"||quality.status==="partial"){
+          await page.getByRole("heading",{name:/Source citations/}).waitFor({timeout:15000});
+          assert(quality.citations.every(c=>c.ticker==="AAPL"));
+        }
+        await page.screenshot({path:path.join(screenshots,"qualitative-report.png"),fullPage:true});
+      }else console.log("LIVE qualitative terminal outcome",job.status,job.error_code);
+    }
+  }
   await otherContext.close();
   console.log("PASS admin protection and two-user report isolation");
   phase = "logout";

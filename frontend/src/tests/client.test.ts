@@ -1,9 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
-const mock = vi.hoisted(() => ({
-  post: vi.fn(),
-  requestUse: vi.fn(),
-  responseUse: vi.fn(),
-}));
+const mock = vi.hoisted(() => {
+  const interceptors: ((config: {baseURL: string; url: string; headers: {set: ReturnType<typeof vi.fn>}}) => unknown)[] = [];
+  return {post:vi.fn(),requestUse:vi.fn(callback=>interceptors.push(callback)),responseUse:vi.fn(),interceptors};
+});
 vi.mock("axios", () => ({
   default: {
     create: () => ({
@@ -18,6 +17,7 @@ vi.mock("axios", () => ({
   },
 }));
 import {
+  API_URL,
   refreshSession,
   errorMessage,
   getSession,
@@ -40,6 +40,17 @@ const session: Session = {
   },
 };
 describe("Central API client", () => {
+  it("refuses to attach credentials to an untrusted destination", () => {
+    const intercept = mock.interceptors[0];
+    const headers = { set: vi.fn() };
+    setSession(session);
+    expect(() => intercept({baseURL: API_URL + "/api", url: "//external.invalid/path", headers})).toThrow("Untrusted API destination");
+    expect(() => intercept({baseURL: "https://external.invalid", url: "/path", headers})).toThrow("Untrusted API destination");
+    expect(headers.set).not.toHaveBeenCalled();
+    intercept({baseURL: API_URL + "/api", url: "/history", headers});
+    expect(headers.set).toHaveBeenCalledWith("Authorization", "Bearer test");
+    setSession(null);
+  });
   it("shares concurrent refresh requests and clears a failed session", async () => {
     mock.post.mockResolvedValueOnce({ data: session });
     const first = refreshSession(),

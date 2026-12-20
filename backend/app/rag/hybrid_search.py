@@ -25,11 +25,11 @@ def to_evidence(record: VectorRecord, rank: int, **scores) -> Evidence:
 
 
 class HybridSearch:
-    def __init__(self, settings: Settings, store: VectorStore, provider: EmbeddingProvider):
+    def __init__(self, settings: Settings, store: VectorStore, provider: EmbeddingProvider, keyword: KeywordSearch | None = None):
         self.settings = settings
         self.store = store
         self.provider = provider
-        self.keyword = KeywordSearch(store)
+        self.keyword = keyword if keyword is not None else KeywordSearch(store)
 
     def search(self, request: SearchRequest) -> SearchResponse:
         processed = process_query(request.query, request)

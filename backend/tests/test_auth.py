@@ -6,12 +6,32 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
 
 from app.auth.service import decode_access, digest
+from app.auth.service import check_csrf
+from app.core.exceptions import AppError
 from app.config import Settings, get_settings
 from app.database.base import Base
 from app.database.session import get_db
 from app.main import app
 from app.models import RefreshToken, User
 from app.services.research_service import ResearchService, get_research_service
+
+
+@pytest.mark.parametrize("cookie,header", [("é" * 64, "é" * 64), ("a" * 63, "a" * 63), ("b" * 64, "a" * 64)])
+def test_malformed_csrf_values_are_rejected(cookie, header):
+    settings = Settings(_env_file=None, jwt_secret=token_urlsafe(48))
+    with pytest.raises(AppError) as error:
+        check_csrf("fixture-token", cookie, header, settings)
+    assert error.value.code == "CSRF_INVALID"
+
+
+def test_api_security_headers(auth_client):
+    client, _, _ = auth_client
+    result = client.get("/api/auth/me")
+    assert result.status_code == 401
+    assert result.headers["cache-control"] == "no-store"
+    assert result.headers["x-content-type-options"] == "nosniff"
+    assert result.headers["x-frame-options"] == "DENY"
+    assert result.headers["referrer-policy"] == "no-referrer"
 
 
 @pytest.fixture
