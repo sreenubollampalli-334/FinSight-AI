@@ -344,14 +344,17 @@ def test_persistence_api_and_access(environment, tmp_path):
             assert client.get(f"/api/research/{identifier}/stream", headers={"Last-Event-ID": str(len(events)-2)}).text.count("event: research_completed") == 1
             assert client.post("/api/research", json={"question": "x", "tickers": ["UNKNOWN"]}).status_code == 422
             assert client.post(f"/api/reports/{identifier}/save").status_code == 200
+            assert client.get(f"/api/research/{identifier}").json()["saved"] is True
             assert client.get("/api/reports/saved").json()["total"] == 1
             assert client.post(f"/api/research/{identifier}/feedback", json={"rating": 5}).status_code == 200
             assert client.get("/api/history").json()["total"] == 1
+            assert client.get("/api/history").json()["items"][0]["report_available"] is True
             assert client.get("/api/history?search=margin&ticker=AAPL&status=completed&limit=1").json()["total"] == 1
             assert client.get("/api/history?search=unrelated").json()["total"] == 0
             assert client.post(f"/api/reports/{identifier}/save").status_code == 200
             assert client.get("/api/reports/saved").json()["total"] == 1
             assert client.delete(f"/api/reports/{identifier}/save").status_code == 204
+            assert client.get(f"/api/research/{identifier}").json()["saved"] is False
             assert client.get("/api/reports/saved").json()["total"] == 0
             assert client.post(f"/api/research/{identifier}/feedback", json={"rating": 4, "comment": "Updated"}).status_code == 200
             assert client.get(f"/api/research/{identifier}/feedback").json()["rating"] == 4

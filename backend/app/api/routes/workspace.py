@@ -63,6 +63,7 @@ def history_rows(db, owner, offset, limit, *, conversation=None, question=None, 
               "status": job.status.value, "created_at": job.created_at, "completed_at": job.completed_at,
               "tickers": job.filters.get("tickers", []), "companies": job.filters.get("tickers", []),
               "saved": bookmark is not None,
+              "report_available": report is not None,
               "summary": report.get("executive_summary", "")[:600] if report else None}
              for job, report, bookmark in rows]
     return {"items": items, "total": total, "offset": offset, "limit": limit}

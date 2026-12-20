@@ -132,6 +132,7 @@ class ResearchJobResponse(BaseModel):
     conversation_id: str | None = None
     execution_progress: int
     report_available: bool
+    saved: bool = False
 
 
 class ResearchEventsResponse(BaseModel):

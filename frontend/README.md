@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# FinSight AI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Professional React and TypeScript financial research workspace with authenticated FastAPI integration.
 
-Currently, two official plugins are available:
+Run the backend, then use:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm ci
+npm run dev -- --host localhost --port 5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open http://localhost:5173. Set VITE_API_BASE_URL in .env.local if the backend is on a non-default port. Only the API base URL is public frontend configuration.
+
+```powershell
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
+
+See [Phase 11 integration documentation](../docs/phase-11-frontend-integration.md) for architecture, authentication, SSE, API routes, screenshots and browser smoke test instructions.

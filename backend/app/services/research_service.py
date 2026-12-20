@@ -12,7 +12,7 @@ from app.database.base import utc_now
 from app.database.session import SessionLocal
 from app.memory.checkpoints import checkpoint_config, checkpoint_store
 from app.memory.conversation import resolve_followup
-from app.models import Conversation, Report, ResearchEvent, ResearchJob
+from app.models import Conversation, Report, ResearchEvent, ResearchJob, SavedReport
 from app.models.enums import ResearchStatus
 from app.schemas.reports import ResearchReport
 from app.schemas.research import ExecutionEvent, ResearchEventsResponse, ResearchJobResponse, ResearchRequest
@@ -221,9 +221,12 @@ class ResearchService:
 
     def _response(self, db, job):
         progress = db.scalar(select(func.count()).select_from(ResearchEvent).where(ResearchEvent.research_id == job.id))
+        report = job.report
+        saved = report is not None and db.scalar(select(SavedReport.id).where(
+            SavedReport.report_id == report.id, SavedReport.user_id == job.user_id)) is not None
         return ResearchJobResponse(research_id=job.id, question=job.question, status=job.status.value,
             created_at=job.created_at, started_at=job.started_at, completed_at=job.completed_at, error_code=job.error_code,
-            execution_progress=progress, report_available=job.report is not None, conversation_id=job.conversation_id)
+            execution_progress=progress, report_available=report is not None, conversation_id=job.conversation_id, saved=saved)
 
     def get_job(self, identifier, owner):
         with self.session_factory() as db:

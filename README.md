@@ -241,7 +241,7 @@ cd backend
 ..\.venv\Scripts\python.exe -m alembic check
 ```
 
-The expected current revision is `0002_filing_metadata`. The initial migration creates the eight application tables and Alembic's version tracking table. The second migration retains the primary SEC document name and permits an unknown fiscal year.
+The expected current revision is `0003_research_auth`. The initial migration creates the eight application tables and Alembic's version tracking table. The second migration retains the primary SEC document name and permits an unknown fiscal year.
 
 ### Start the application
 
@@ -288,3 +288,21 @@ $env:RUN_MYSQL_INTEGRATION = "1"
 ..\.venv\Scripts\python.exe -m pytest -m mysql -q
 Remove-Item Env:RUN_MYSQL_INTEGRATION
 ```
+
+
+## Phase 11 – React financial research workspace
+
+The frontend now integrates the real FastAPI authentication, financial tools, company discovery, research jobs, authenticated SSE progress, cited reports, history, saved reports, feedback and admin console. It provides dark/light themes and responsive layouts.
+
+From `frontend/`:
+
+```powershell
+npm ci
+npm run dev -- --host localhost --port 5173
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
+
+The frontend expects `VITE_API_BASE_URL=http://localhost:8000` by default. Register and log in at [the local frontend](http://localhost:5173). For complete setup, API contracts, authentication, streaming, screenshots and testing see the [Phase 11 frontend integration guide](docs/phase-11-frontend-integration.md).
